@@ -136,19 +136,24 @@ export default function Projects({ initialTab = 'all' }) {
           })}
         </div>
 
-        <div className="relative w-full md:w-72">
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 dark:text-zinc-400" strokeWidth={1.75} />
+        <div className="w-full md:w-72 flex items-center rounded-lg glass-panel border border-zinc-900/10 dark:border-white/[0.14] focus-within:border-[#e6192e] transition-colors">
+          <Search
+            className="w-4 h-4 ml-3 shrink-0 text-zinc-500 dark:text-zinc-400 pointer-events-none"
+            strokeWidth={1.75}
+            aria-hidden="true"
+          />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={isDesignTab ? 'Filter Figma prototypes...' : 'Filter by stack or keyword...'}
-            className="w-full pl-9 pr-8 py-2 text-xs rounded-lg glass-panel text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-400 focus:outline-none focus:border-[#e6192e] transition-colors"
+            className="w-full bg-transparent pl-2.5 pr-2 py-2 text-xs text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-400 focus:outline-none"
           />
           {searchQuery && (
             <button
+              type="button"
               onClick={() => setSearchQuery('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white cursor-pointer"
+              className="mr-2.5 shrink-0 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white cursor-pointer"
               aria-label="Clear search"
             >
               <X className="w-3.5 h-3.5" strokeWidth={1.75} />
