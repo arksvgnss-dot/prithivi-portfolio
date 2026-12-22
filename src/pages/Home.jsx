@@ -23,8 +23,8 @@ import { Reveal, staggerContainer, staggerItem, EASE_OUT } from '../components/M
 import { useTheme } from '../context/ThemeContext';
 
 const SHOW_HOME_ACHIEVEMENTS = false;
-const HERO_NAME_FIRST = 'RATNAKUMAR';
-const HERO_NAME_LAST = 'ATHINARAYANAN';
+const HERO_NAME_FIRST = 'PRITHIVI';
+const HERO_NAME_LAST = 'KANNAH';
 const HERO_NAME_TOTAL = HERO_NAME_FIRST.length + HERO_NAME_LAST.length;
 
 export default function Home({ onToast, preloaderDone = true }) {
@@ -78,182 +78,174 @@ export default function Home({ onToast, preloaderDone = true }) {
     onToast?.({ message: `${label} copied to clipboard!` });
   };
 
-  // 5 Workflow Cards ("FROM IDEAS TO PRODUCTION" - UI/UX, React & Java)
+  // 5 Workflow Cards ("FROM IDEAS TO INTERFACE" - from prithvi-portfolio)
   const processSteps = [
     {
       icon: Compass,
-      title: 'UI/UX Design & Flows',
-      desc: 'Translate product goals into intuitive Figma wireframes, user journeys, and clean design systems.'
-    },
-    {
-      icon: LayoutGrid,
-      title: 'React & TypeScript',
-      desc: 'Build responsive, modular UI components with React, Redux Toolkit, Material UI, and Tailwind CSS.'
-    },
-    {
-      icon: Server,
-      title: 'Java & Spring Boot',
-      desc: 'Architect scalable REST microservices, JPA/Hibernate persistence, and role-based API security.'
-    },
-    {
-      icon: Zap,
-      title: 'State & Performance',
-      desc: 'Integrate RTK Query pipelines, optimize Canvas rendering, and eliminate UI & API bottlenecks.'
-    },
-    {
-      icon: Rocket,
-      title: 'CI/CD & Cloud Ship',
-      desc: 'Deliver production builds with automated GitHub Actions pipelines, testing, and cloud readiness.'
-    }
-  ];
-
-  // Shipped Flagship Projects (4 Featured Projects)
-  const careSpace = clientProjects.find((p) => p.id === 'care_space');
-  const reclaimz = clientProjects.find((p) => p.id === 'reclaimz');
-  const nextBiller = coreProjects.find((p) => p.id === 'nextbiller');
-  const nexus2027 = clientProjects.find((p) => p.id === 'nexus_2027');
-
-  const shippedProjects = [
-    careSpace && {
-      ...careSpace,
-      displayTitle: 'Care Space',
-      badges: ['Product', 'Healthcare', 'Web'],
-      shortSummary:
-        'Production healthcare platform featuring real-time 33-point MediaPipe pose & gesture tracking rendered smoothly on Canvas + Redux.'
-    },
-    reclaimz && {
-      ...reclaimz,
-      displayTitle: 'Reclaimz',
-      badges: ['Product', 'FinTech', 'Web'],
-      shortSummary:
-        'Enterprise revenue-cycle & claims analytics command center built with React, TypeScript, AG Grid, RTK Query, and AWS Amplify MFA.'
-    },
-    nextBiller && {
-      ...nextBiller,
-      displayTitle: 'NexTBiller',
-      badges: ['AI Platform', 'B2B', 'PWA'],
-      shortSummary:
-        'Automated SOW parser, Zoho attendance auto-billing, and Gemini AI financial approval platform with multi-currency ECB FX invoicing.'
-    },
-    nexus2027 && {
-      ...nexus2027,
-      displayTitle: 'NexTurn NEXUS 2027',
-      badges: ['React + AntD', 'Vite', 'Responsive'],
-      shortSummary:
-        'Responsive Sports Day & Gala Night event portal built with React, Ant Design, Vite, and JavaScript featuring live countdowns and venue maps.'
-    }
-  ].filter(Boolean);
-
-  // 5 AI Capabilities Cards ("RATNAKUMAR INTELLIGENCE X ARTIFICIAL INTELLIGENCE")
-  const aiPillars = [
-    {
-      icon: Cpu,
-      title: 'AI & Computer Vision',
-      bullets: [
-        'MediaPipe 33-point landmarks',
-        'Real-time canvas pose tracking',
-        'Touch-free healthcare UX'
-      ]
+      title: 'Understand',
+      desc: 'Discover business goals, user needs, and product vision to define the right design direction.'
     },
     {
       icon: FileSearch,
-      title: 'LLM & SOW Parsing',
+      title: 'Research',
+      desc: 'Uncover user behaviours, pain points, and market insights to build meaningful experiences.'
+    },
+    {
+      icon: LayoutGrid,
+      title: 'Wireframe',
+      desc: 'Map user flows and structure intuitive layouts through low-fidelity wireframes.'
+    },
+    {
+      icon: Wand2,
+      title: 'UI Craft & Interaction',
+      desc: 'Transform ideas into engaging interfaces & interactive prototypes that bring experiences to life.'
+    },
+    {
+      icon: Rocket,
+      title: 'Handoff & Support',
+      desc: 'Deliver developer-ready designs, clear specifications, and ongoing support for a seamless launch.'
+    }
+  ];
+
+  // Shipped Flagship Projects (3 Featured Projects from prithvi-portfolio)
+  const muthoot = clientProjects.find((p) => p.id === 'muthoot');
+  const cleanEarth = clientProjects.find((p) => p.id === 'clean-earth');
+  const apartworld = clientProjects.find((p) => p.id === 'apartworld');
+
+  const shippedProjects = [
+    muthoot && {
+      ...muthoot,
+      displayTitle: 'Muthoot Finance',
+      badges: ['Product', 'B2B', 'Web'],
+      shortSummary:
+        "Revamped Muthoot Finance's digital experience by enhancing usability, optimizing branch loan workflows, and creating intuitive enterprise solutions."
+    },
+    cleanEarth && {
+      ...cleanEarth,
+      displayTitle: 'Clean Earth',
+      badges: ['Product', 'B2B', 'Mobile'],
+      shortSummary:
+        'An internal mobile scanning application optimizing incoming waste transportation, truck identification, and hazardous container documentation.'
+    },
+    apartworld && {
+      ...apartworld,
+      displayTitle: 'Apartworld',
+      badges: ['Product', 'B2B', 'Web'],
+      shortSummary:
+        'ApartWorld is an apartment booking platform designed to help users discover, compare, and book apartments with ease.'
+    }
+  ].filter(Boolean);
+
+  // 5 AI Capabilities Cards ("PRITHIVI INTELLIGENCE X ARTIFICIAL INTELLIGENCE")
+  const aiPillars = [
+    {
+      icon: FileSearch,
+      title: 'UX Research',
       bullets: [
-        'Gemini AI contract extraction',
-        'Parse PDF, XLSX & EML files',
-        'Automate variance insights'
+        'Analyse user feedback',
+        'Identify user needs',
+        'Explore competitor insights'
+      ]
+    },
+    {
+      icon: Cpu,
+      title: 'Insight Synthesis',
+      bullets: [
+        'Identify patterns & pain points',
+        'Organise research findings',
+        'Define problem statements'
       ]
     },
     {
       icon: Layers,
-      title: 'Fullstack Architecture',
+      title: 'Ideation & Design',
       bullets: [
-        'Scalable React & Redux UI',
-        'Spring Boot REST microservices',
-        'High-speed API tuning'
+        'Explore design concepts',
+        'Generate alternative solutions',
+        'Refine user flows'
       ]
     },
     {
       icon: Wand2,
-      title: 'UX & Prototyping',
+      title: 'UX Writing',
       bullets: [
-        'Explore UI variations fast',
-        'Validate interaction patterns',
-        'Refine component systems'
+        'Refine interface copy',
+        'Improve microcopy clarity',
+        'Structure design narratives'
       ]
     },
     {
-      icon: Rocket,
-      title: 'CI/CD & Cloud Delivery',
+      icon: Zap,
+      title: 'Prototyping & Testing',
       bullets: [
-        'Automated GitHub Actions',
-        'Zero-downtime release flows',
-        'Production telemetry & QA'
+        'Explore UI variations',
+        'Validate interaction patterns',
+        'Iterate based on feedback'
       ]
     }
   ];
 
-  // 8 Achievement Cards (4x2 Grid matching Figma)
+  // 8 Achievement Cards (4x2 Grid from prithvi-portfolio)
   const topAchievements = [
     {
-      title: 'UYIR State Hackathon - 1st Prize',
-      issuer: 'Govt. of Tamil Nadu',
-      year: '2025',
-      image: achievementsData.find((a) => a.id === 'uyir_hackathon')?.image,
-      data: achievementsData.find((a) => a.id === 'uyir_hackathon')
-    },
-    {
-      title: 'Youth Action Hackathon - 2nd Runner Up',
-      issuer: 'Trichy City Corp',
-      year: '2026',
-      image: achievementsData.find((a) => a.id === 'youth_action_hackathon')?.image,
-      data: achievementsData.find((a) => a.id === 'youth_action_hackathon')
-    },
-    {
-      title: 'NextHack MobAiThon - 2nd Place',
-      issuer: 'NexTurn',
-      year: '2026',
-      image: achievementsData.find((a) => a.id === 'mobai_hackathon')?.image,
-      data: achievementsData.find((a) => a.id === 'mobai_hackathon')
-    },
-    {
-      title: 'On The Spot (OTS) Award',
-      issuer: 'NexTurn',
+      title: 'Certificate of Completion',
+      issuer: 'Great Learning',
       year: '2024',
-      image: achievementsData.find((a) => a.id === 'ots_award')?.image,
-      data: achievementsData.find((a) => a.id === 'ots_award')
+      image: achievementsData.find((a) => a.id === 'great_learning_uiux')?.image,
+      data: achievementsData.find((a) => a.id === 'great_learning_uiux')
     },
     {
-      title: 'SIH Internal Jury Evaluator',
-      issuer: 'Saranathan College',
-      year: '2026',
-      image: achievementsData.find((a) => a.id === 'sih_jury_2026')?.image,
-      data: achievementsData.find((a) => a.id === 'sih_jury_2026')
+      title: 'Certificate of Achievement',
+      issuer: 'Digital Skills by Accenture',
+      year: '2024',
+      image: achievementsData.find((a) => a.id === 'accenture_ux')?.image,
+      data: achievementsData.find((a) => a.id === 'accenture_ux')
     },
     {
-      title: 'Keynote Speaker - Placement Roadmap',
-      issuer: 'VCET Madurai',
-      year: '2026',
-      image: achievementsData.find((a) => a.id === 'vcet_neural_forum_2026')?.image,
-      data: achievementsData.find((a) => a.id === 'vcet_neural_forum_2026')
-    },
-    {
-      title: 'Best Outgoing Student Award',
-      issuer: 'Saranathan College',
+      title: 'Professional Excellence',
+      issuer: 'IBM Design Thinking',
       year: '2023',
-      image: achievementsData.find((a) => a.id === 'valedictorian_honor')?.image,
-      data: achievementsData.find((a) => a.id === 'valedictorian_honor')
+      image: achievementsData.find((a) => a.id === 'ibm_design_thinking')?.image,
+      data: achievementsData.find((a) => a.id === 'ibm_design_thinking')
     },
     {
-      title: 'Best NSS Volunteer Award',
-      issuer: 'Anna University',
-      year: '2021',
-      image: achievementsData.find((a) => a.id === 'nss_award')?.image,
-      data: achievementsData.find((a) => a.id === 'nss_award')
+      title: 'Certificate of Completion',
+      issuer: 'Figma to Lottie Course',
+      year: '2024',
+      image: achievementsData.find((a) => a.id === 'figma_lottie_cert')?.image,
+      data: achievementsData.find((a) => a.id === 'figma_lottie_cert')
+    },
+    {
+      title: 'Best Team Player',
+      issuer: 'NexTurn',
+      year: '2026',
+      image: achievementsData.find((a) => a.id === 'best_team_player')?.image,
+      data: achievementsData.find((a) => a.id === 'best_team_player')
+    },
+    {
+      title: 'Certificate of Completion',
+      issuer: 'Figma Design by Udemy',
+      year: '2024',
+      image: achievementsData.find((a) => a.id === 'figma_design_udemy')?.image,
+      data: achievementsData.find((a) => a.id === 'figma_design_udemy')
+    },
+    {
+      title: 'Certificate of Completion',
+      issuer: 'Figma for UI & UX by Udemy',
+      year: '2024',
+      image: achievementsData.find((a) => a.id === 'figma_ui_ux_udemy')?.image,
+      data: achievementsData.find((a) => a.id === 'figma_ui_ux_udemy')
+    },
+    {
+      title: 'Best Team',
+      issuer: 'NexTurn',
+      year: '2026',
+      image: achievementsData.find((a) => a.id === 'best_team')?.image,
+      data: achievementsData.find((a) => a.id === 'best_team')
     }
   ].filter((item) => item.image);
 
-  const showcasePreviewImage = certificationsData[0]?.logo || '/assets/nextbiller_preview.png';
+  const showcasePreviewImage = certificationsData[0]?.logo || '/assets/prithivi/contact_showcase.png';
 
   return (
     <motion.div
@@ -296,13 +288,9 @@ export default function Home({ onToast, preloaderDone = true }) {
           className="hero-portrait-desktop hidden lg:flex absolute inset-x-0 justify-center items-end pointer-events-none select-none"
         >
           <img
-            src="/assets/figma/hero_suit_bg.jpg"
+            src="/assets/prithivi/hero_portrait.png?v=2"
             alt={profile.name}
-            className="h-full w-auto max-w-none object-contain object-bottom"
-            style={{
-              maskImage: 'radial-gradient(ellipse 52% 60% at 50% 47%, black 38%, transparent 74%)',
-              WebkitMaskImage: 'radial-gradient(ellipse 52% 60% at 50% 47%, black 38%, transparent 74%)'
-            }}
+            className="h-[88%] max-h-[820px] w-auto max-w-none object-contain object-bottom drop-shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
           />
         </div>
 
@@ -357,7 +345,7 @@ export default function Home({ onToast, preloaderDone = true }) {
                 Hello, I&apos;m
               </span>
               <motion.img
-                src="/assets/figma/waving_hand.png"
+                src="/assets/prithivi/waving_hand.png"
                 alt="Wave"
                 animate={{ rotate: [0, 14, -8, 12, 0] }}
                 transition={{ repeat: Infinity, repeatDelay: 2.8, duration: 1.1, ease: 'easeInOut' }}
@@ -402,7 +390,8 @@ export default function Home({ onToast, preloaderDone = true }) {
               transition={{ duration: 0.5, delay: 0.18, ease: EASE_OUT }}
               className="hero-role-txt font-heading font-bold text-[#b45309] dark:text-[#ffd454] text-[10.5px] sm:text-[12px] tracking-[1.4px] uppercase leading-[19px]"
             >
-              <p>Associate Cloud Engineer III</p>
+              <p>UI/UX Designer • Product Designer</p>
+              <p>• Crafting User Digital Experience • AI Prompt Engineer</p>
             </motion.div>
 
             <motion.p
@@ -421,11 +410,11 @@ export default function Home({ onToast, preloaderDone = true }) {
               transition={{ duration: 0.5, delay: 0.28, ease: EASE_OUT }}
               className="lg:hidden flex justify-center py-2"
             >
-              <div className="relative w-full max-w-[340px] h-[230px] rounded-2xl overflow-hidden border border-zinc-900/10 dark:border-white/15 shadow-lg">
+              <div className="relative w-full max-w-[340px] h-[230px] rounded-2xl overflow-hidden border border-zinc-900/10 dark:border-white/15 shadow-lg bg-[radial-gradient(ellipse_70%_70%_at_50%_40%,#6d0407_0%,#0a0404_100%)] flex items-end justify-center">
                 <img
-                  src="/assets/figma/hero_suit_bg.jpg"
+                  src="/assets/prithivi/hero_portrait.png?v=2"
                   alt={profile.name}
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-contain object-bottom pt-2"
                 />
               </div>
             </motion.div>
@@ -492,7 +481,7 @@ export default function Home({ onToast, preloaderDone = true }) {
                 isDark ? 'text-white/85' : 'text-zinc-900 font-medium'
               }`}
             >
-              I engineer scalable web systems &amp; intuitive digital experiences that turn complex ideas into memorable products.
+              I design distinctive visual identities that turn brands and startups into memorable experiences.
             </p>
           </motion.div>
 
@@ -505,16 +494,16 @@ export default function Home({ onToast, preloaderDone = true }) {
           >
             <div className="hero-stat-row pb-2 border-b border-zinc-900/15 dark:border-white/15 flex items-center gap-3">
               <div className="hero-stat-num font-display text-[26px] leading-none text-[#b45309] dark:text-[#ffd454] w-[72px] shrink-0">
-                3+ YRS
+                4+ YRS
               </div>
               <div className="hero-stat-copy font-heading font-bold text-[11px] leading-[15.5px]">
                 <div className="text-zinc-900 dark:text-white">NexTurn, India</div>
                 <a
-                  href="https://nexturn.com/about-us/#:~:text=Ratnakumar%20A"
+                  href="https://www.nexturn.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-[#0284c7] dark:text-[#2ab8ff] hover:underline lowercase group cursor-pointer"
-                  title="Find Ratnakumar A on NexTurn About Us"
+                  title="NexTurn"
                 >
                   <span>www.nexturn.com</span>
                   <ArrowRight className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={2.2} />
@@ -533,11 +522,10 @@ export default function Home({ onToast, preloaderDone = true }) {
 
             <div className="hero-stat-row pb-1.5 border-b border-zinc-900/15 dark:border-white/15 flex items-center gap-3">
               <div className="hero-stat-num-sm font-display text-[24px] leading-none text-[#b45309] dark:text-[#ffd454] w-[72px] shrink-0">
-                B.TECH
+                APTECH
               </div>
               <div className="hero-stat-copy font-heading text-[11px] leading-[15.5px] text-zinc-700 dark:text-white/90">
-                <div className="font-semibold">Information Technology</div>
-                <div className="text-zinc-500 dark:text-white/70 font-medium">8.98 CGPA</div>
+                <div className="font-semibold">Certified UI/UX Designer</div>
               </div>
             </div>
           </motion.div>
@@ -550,7 +538,7 @@ export default function Home({ onToast, preloaderDone = true }) {
       <section className="max-w-[1620px] mx-auto px-6 sm:px-10 lg:px-[7.8125vw] pt-16 sm:pt-20 lg:pt-24 pb-14 sm:pb-16 lg:pb-20">
         <Reveal>
           <h2 className="text-center font-display text-[44px] sm:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white mb-12 lg:mb-14">
-            FROM IDEAS <span className="text-[#d91428] dark:text-[#e60000]">TO PRODUCTION</span>
+            FROM IDEAS <span className="text-[#d91428] dark:text-[#e60000]">TO INTERFACE</span>
           </h2>
         </Reveal>
 
@@ -600,16 +588,16 @@ export default function Home({ onToast, preloaderDone = true }) {
       />
 
       {/* ================================================================== */}
-      {/* 4. RATNAKUMAR INTELLIGENCE X ARTIFICIAL INTELLIGENCE               */}
+      {/* 4. PRITHIVI INTELLIGENCE X ARTIFICIAL INTELLIGENCE                 */}
       {/* ================================================================== */}
       <section id="ai-works" className="max-w-[1620px] mx-auto px-6 sm:px-10 lg:px-[7.8125vw] py-14 sm:py-16 lg:py-20">
         <Reveal>
           <h2 className="w-full text-center font-display text-[36px] sm:text-[52px] xl:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white">
-            RATNAKUMAR INTELLIGENCE X <span className="text-[#d91428] dark:text-[#ff1e1e]">ARTIFICIAL INTELLIGENCE</span>
+            PRITHIVI INTELLIGENCE X <span className="text-[#d91428] dark:text-[#ff1e1e]">ARTIFICIAL INTELLIGENCE</span>
           </h2>
 
           <p className="mt-6 w-full max-w-none text-center font-heading text-sm sm:text-[16.5px] lg:text-[17.5px] leading-[28px] lg:leading-[33px] text-zinc-600 dark:text-[#aba9a9]">
-            AI integration accelerates engineering velocity, synthesises insights, and expands product possibilities. From automated SOW parsing with Gemini AI and 33-point MediaPipe computer vision in healthcare platforms to structuring React &amp; Spring Boot architectures, AI streamlines my workflow and supports informed decision-making - keeping every solution aligned with user needs and enterprise scale.
+            AI integration accelerates UX research, synthesises insights, identifies user behaviour patterns, and explores design possibilities. From defining problem statements and refining information architecture to developing concepts and interaction patterns, AI streamlines my workflow and supports informed decision-making. This allows me to focus on human-centered design, usability, accessibility, and iterative problem-solving, ensuring every design decision aligns with user needs, research insights, and business objectives.
           </p>
         </Reveal>
 
@@ -809,7 +797,7 @@ export default function Home({ onToast, preloaderDone = true }) {
                   <img src="/assets/figma/contact_insta.svg" alt="Instagram" className="w-5 h-5 invert dark:invert-0" />
                 </span>
                 <span className="font-heading text-base sm:text-[18px] text-[#12090a] dark:text-white">
-                  @arksvg
+                  {profile.socials.instagramLabel}
                 </span>
               </a>
 
@@ -823,23 +811,18 @@ export default function Home({ onToast, preloaderDone = true }) {
                   <img src="/assets/figma/contact_linkedin.svg" alt="LinkedIn" className="w-5 h-5 invert dark:invert-0" />
                 </span>
                 <span className="font-heading text-base sm:text-[18px] text-[#12090a] dark:text-white truncate">
-                  linkedin.com/in/arksvg
+                  {profile.socials.linkedinLabel}
                 </span>
               </a>
 
-              <a
-                href={profile.socials.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-4 group transition-transform duration-200 hover:translate-x-1"
-              >
+              <div className="flex items-center gap-4">
                 <span className="w-12 h-12 rounded-full border border-zinc-900/15 dark:border-white/15 flex items-center justify-center shrink-0">
                   <img src="/assets/figma/contact_whatsapp.svg" alt="WhatsApp" className="w-5 h-5 invert dark:invert-0" />
                 </span>
                 <span className="font-heading text-base sm:text-[18px] text-[#12090a] dark:text-white">
-                  {profile.contact.phone}
+                  WhatsApp / Contact on Request
                 </span>
-              </a>
+              </div>
 
               <div className="flex items-center gap-4">
                 <span className="w-12 h-12 rounded-full border border-zinc-900/15 dark:border-white/15 flex items-center justify-center shrink-0">
@@ -859,9 +842,9 @@ export default function Home({ onToast, preloaderDone = true }) {
                 className="block relative h-[220px] rounded-[13px] bg-[#06112b] border border-zinc-900/15 dark:border-white/15 overflow-hidden group shadow-lg"
               >
                 <img
-                  src="/assets/stage_thinking_portrait.jpg"
+                  src="/assets/prithivi/avatar.png"
                   alt={profile.name}
-                  className="absolute right-0 top-0 h-full w-[78%] object-cover object-[50%_18%]"
+                  className="absolute right-0 bottom-0 h-[96%] w-auto max-w-[68%] object-contain object-bottom"
                   loading="lazy"
                 />
                 <div
@@ -869,16 +852,16 @@ export default function Home({ onToast, preloaderDone = true }) {
                   className="absolute inset-0 pointer-events-none"
                   style={{
                     backgroundImage:
-                      'linear-gradient(95deg, #050c22 0%, rgba(5,12,34,0.92) 38%, rgba(5,12,34,0.45) 62%, rgba(5,12,34,0.12) 100%), linear-gradient(180deg, rgba(5,12,34,0.1) 55%, rgba(5,12,34,0.85) 100%)'
+                      'linear-gradient(95deg, #050c22 0%, rgba(5,12,34,0.92) 38%, rgba(5,12,34,0.35) 62%, rgba(5,12,34,0.08) 100%), linear-gradient(180deg, rgba(5,12,34,0.08) 55%, rgba(5,12,34,0.8) 100%)'
                   }}
                 />
                 <div className="relative z-10 p-5 h-full flex flex-col justify-between max-w-[62%]">
                   <div>
-                    <div className="font-script text-lg text-[#ffd454]">Ratnakumar A</div>
+                    <div className="font-script text-lg text-[#ffd454]">Prithivi Kannah</div>
                     <div className="font-display text-2xl leading-[0.95] tracking-[0.5px] text-white mt-1 uppercase">
-                      THINK DEEP.
+                      DESIGN DEEP.
                       <br />
-                      BUILD BOLD.
+                      CRAFT BOLD.
                     </div>
                   </div>
 

@@ -10,10 +10,13 @@ import useIsMobile from '../hooks/useIsMobile';
 import { PageShell, Reveal, EASE_OUT } from '../components/Motion';
 
 const CONTAIN_BLUR_IDS = new Set([
-  'youth_action_hackathon', // #2
-  'mobai_hackathon',        // #4
-  'uyir_hackathon',         // #6
-  'ots_award'               // #7
+  'cert_accenture',
+  'accenture_ux',
+  'ibm_design_thinking',
+  'figma_lottie_cert',
+  'great_learning_uiux',
+  'figma_design_udemy',
+  'figma_ui_ux_udemy'
 ]);
 
 export default function Achievements() {
@@ -24,31 +27,27 @@ export default function Achievements() {
 
   const categories = [
     { id: 'all', label: `All (${achievementsData.length})` },
-    { id: 'hackathons', label: 'Hackathons' },
-    { id: 'corporate', label: 'Corporate & Keynotes' },
-    { id: 'academic', label: 'Academic & Civic' },
-    { id: 'publications', label: `Publications (${publicationsData.length})` }
+    { id: 'awards', label: 'Awards' },
+    { id: 'certifications', label: 'Certifications' },
+    ...(publicationsData.length > 0 ? [{ id: 'publications', label: `Publications (${publicationsData.length})` }] : [])
   ];
 
   const highlights = [
-    { icon: Trophy, value: '1st Prize', label: 'UYIR State Hackathon', sub: 'Govt. of Tamil Nadu' },
-    { icon: Medal, value: '2nd Runner Up', label: 'Youth Action 2026', sub: 'Trichy City Corporation' },
-    { icon: Award, value: '2nd Place', label: 'NextHack MobAiThon', sub: 'NexTurn AI Innovation' },
-    { icon: BadgeCheck, value: 'OTS Award', label: 'On The Spot Honor', sub: 'NexTurn Delivery' }
+    { icon: Trophy, value: 'Best Team', label: 'Team Player Award', sub: 'NexTurn · 2026' },
+    { icon: Medal, value: 'Best Team', label: 'Delivery Excellence', sub: 'NexTurn · 2026' },
+    { icon: Award, value: '6 Certs', label: 'UI/UX & Design', sub: 'IBM, Accenture, Udemy' },
+    { icon: BadgeCheck, value: 'APTECH', label: 'Certified Designer', sub: 'UI/UX Specialization' }
   ];
 
   const effectiveCategory = isMobile ? 'all' : activeCategory;
 
   const filteredAchievements = achievementsData.filter((item) => {
     if (effectiveCategory === 'all') return true;
-    if (effectiveCategory === 'hackathons') {
-      return item.id.includes('hackathon') || item.badge.toLowerCase().includes('runner') || item.badge.toLowerCase().includes('winner') || item.badge.toLowerCase().includes('place');
+    if (effectiveCategory === 'awards') {
+      return item.id === 'best_team' || item.id === 'best_team_player';
     }
-    if (effectiveCategory === 'corporate') {
-      return item.associatedWith === 'NexTurn' || item.id.includes('ots') || item.id.includes('speaker') || item.id.includes('vcet') || item.badge.toLowerCase().includes('keynote');
-    }
-    if (effectiveCategory === 'academic') {
-      return item.id.includes('valedictorian') || item.id.includes('nss') || item.id.includes('sih') || item.id.includes('speaker');
+    if (effectiveCategory === 'certifications') {
+      return item.id !== 'best_team' && item.id !== 'best_team_player';
     }
     if (effectiveCategory === 'publications') {
       return false;
@@ -68,7 +67,7 @@ export default function Achievements() {
           <span className="text-[#d91428] dark:text-[#e6192e]">HONORS</span>
         </h1>
         <p className="text-sm sm:text-base text-zinc-600 dark:text-[#c6c6c6] max-w-2xl leading-relaxed">
-          State and national hackathon awards, NexTurn engineering honors, keynote talks, and published research.
+          NexTurn team recognitions, UI/UX design certifications, and professional excellence credentials.
         </p>
       </div>
 
@@ -256,7 +255,7 @@ export default function Achievements() {
       )}
 
       {/* Publications Section */}
-      {(effectiveCategory === 'all' || effectiveCategory === 'publications' || effectiveCategory === 'academic') && (
+      {publicationsData.length > 0 && (effectiveCategory === 'all' || effectiveCategory === 'publications') && (
         <Reveal>
           <section id="publications" className="pt-10 border-t border-zinc-900/10 dark:border-white/[0.08] space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -416,7 +415,7 @@ export default function Achievements() {
                       rel="noopener noreferrer"
                       className="text-xs text-zinc-500 dark:text-zinc-400 hover:text-[#d91428] dark:hover:text-[#ffd454] font-medium transition-colors inline-flex items-center gap-1"
                     >
-                      <span>ijarsct.co.in/May3i8.html</span>
+                      <span>{pub.link?.replace(/^https?:\/\//, '')}</span>
                       <ExternalLink className="w-3 h-3" strokeWidth={1.75} />
                     </a>
                   </div>

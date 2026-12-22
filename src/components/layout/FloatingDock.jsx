@@ -14,19 +14,21 @@ export default function FloatingDock() {
       alt: 'Email'
     },
     {
-      label: '@arksvg',
+      label: profile.socials.instagramLabel || '@_prithvikkk_',
       href: profile.socials.instagram,
       icon: '/assets/figma/dock_2.svg',
       hoverIcon: '/assets/figma/dock_h_2.svg',
       alt: 'Instagram'
     },
-    {
-      label: 'GitHub',
-      href: profile.socials.github,
-      icon: '/assets/figma/dock_3.svg',
-      hoverIcon: '/assets/figma/dock_h_3.svg',
-      alt: 'GitHub'
-    },
+    ...(profile.socials.github
+      ? [{
+          label: 'GitHub',
+          href: profile.socials.github,
+          icon: '/assets/figma/dock_3.svg',
+          hoverIcon: '/assets/figma/dock_h_3.svg',
+          alt: 'GitHub'
+        }]
+      : []),
     {
       label: 'LinkedIn',
       href: profile.socials.linkedin,

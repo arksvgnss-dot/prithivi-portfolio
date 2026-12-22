@@ -21,7 +21,7 @@ export default function Contact({ onToast }) {
 
   const buildComposePayload = ({ name, email, subject, message }) => {
     const mailSubject = subject || `Portfolio Inquiry from ${name}`;
-    const mailBody = `Hi Ratnakumar,\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
+    const mailBody = `Hi Prithivi,\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
     const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.contact.email)}&su=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
     const mailtoUrl = `mailto:${profile.contact.email}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
     return { gmailUrl, mailtoUrl, mailSubject, mailBody };
@@ -79,7 +79,7 @@ export default function Contact({ onToast }) {
       if (response.ok && data?.success) {
         setSubmitted(true);
         setFormState({ name: '', email: '', subject: '', message: '' });
-        onToast?.({ message: "Message sent to Ratnakumar's inbox." });
+        onToast?.({ message: "Message sent to Prithivi's inbox." });
       } else {
         throw new Error(data?.message || `Request failed (${response.status})`);
       }
@@ -118,7 +118,7 @@ export default function Contact({ onToast }) {
           GET IN <span className="text-[#d91428] dark:text-[#e6192e]">TOUCH</span>
         </h1>
         <p className="text-sm sm:text-base text-zinc-600 dark:text-[#c6c6c6] max-w-2xl leading-relaxed">
-          Open to full-stack React and Spring Boot roles, cloud architecture consulting, and engineering collaborations.
+          Open to UI/UX &amp; product design roles, design system collaborations, and AI-assisted digital experiences.
         </p>
       </div>
 
@@ -325,31 +325,24 @@ export default function Contact({ onToast }) {
                   </button>
                 </div>
 
-                {/* Phone */}
+                {/* Phone / WhatsApp */}
                 <div className="flex items-center justify-between p-3 rounded-lg glass-chip">
                   <div className="flex items-center gap-3 text-xs text-zinc-800 dark:text-zinc-200 truncate">
                     <Phone className="w-4 h-4 text-[#d91428] dark:text-[#e6192e] shrink-0" strokeWidth={1.75} />
-                    <span className="font-medium">{profile.contact.phone}</span>
+                    <span className="font-medium">WhatsApp / {profile.contact.phone}</span>
                   </div>
-                  <button
-                    onClick={() => handleCopy(profile.contact.phone, 'phone')}
-                    className="p-1.5 rounded-md hover:bg-black/[0.05] dark:hover:bg-white/[0.06] text-zinc-500 dark:text-zinc-400 hover:text-[#d91428] dark:hover:text-[#ffd454] transition-colors cursor-pointer"
-                    title="Copy Phone"
-                  >
-                    {copiedPhone ? <Check className="w-3.5 h-3.5 text-[#d91428] dark:text-[#ffd454]" strokeWidth={1.75} /> : <Copy className="w-3.5 h-3.5" strokeWidth={1.75} />}
-                  </button>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2.5 pt-1">
                 <a
-                  href={profile.socials.whatsapp}
+                  href={profile.socials.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 py-2.5 rounded-lg glass-chip hover:border-[#e6192e]/60 text-zinc-700 dark:text-zinc-200 hover:text-[#d91428] dark:hover:text-[#ffd454] text-xs font-medium transition-colors"
                 >
-                  <WhatsAppIcon className="w-4 h-4" />
-                  <span>WhatsApp</span>
+                  <InstagramIcon className="w-4 h-4" />
+                  <span>Instagram</span>
                 </a>
 
                 <a
@@ -378,15 +371,17 @@ export default function Contact({ onToast }) {
 
             <div className="pt-3 border-t border-zinc-900/10 dark:border-white/[0.07] flex items-center justify-between text-xs">
               <div className="flex items-center gap-1.5">
-                <a
-                  href={profile.socials.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-lg glass-chip hover:border-[#e6192e]/60 text-zinc-600 dark:text-zinc-400 hover:text-[#d91428] dark:hover:text-[#ffd454] transition-colors"
-                  title="GitHub"
-                >
-                  <GitHubIcon className="w-4 h-4" />
-                </a>
+                {profile.socials.github && (
+                  <a
+                    href={profile.socials.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-lg glass-chip hover:border-[#e6192e]/60 text-zinc-600 dark:text-zinc-400 hover:text-[#d91428] dark:hover:text-[#ffd454] transition-colors"
+                    title="GitHub"
+                  >
+                    <GitHubIcon className="w-4 h-4" />
+                  </a>
+                )}
                 <a
                   href={profile.socials.instagram}
                   target="_blank"
@@ -396,15 +391,17 @@ export default function Contact({ onToast }) {
                 >
                   <InstagramIcon className="w-4 h-4" />
                 </a>
-                <a
-                  href={profile.socials.hackerrank}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-lg glass-chip hover:border-[#e6192e]/60 text-zinc-600 dark:text-zinc-400 hover:text-[#d91428] dark:hover:text-[#ffd454] transition-colors"
-                  title="HackerRank"
-                >
-                  <HackerRankIcon className="w-4 h-4" />
-                </a>
+                {profile.socials.hackerrank && (
+                  <a
+                    href={profile.socials.hackerrank}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-lg glass-chip hover:border-[#e6192e]/60 text-zinc-600 dark:text-zinc-400 hover:text-[#d91428] dark:hover:text-[#ffd454] transition-colors"
+                    title="HackerRank"
+                  >
+                    <HackerRankIcon className="w-4 h-4" />
+                  </a>
+                )}
               </div>
 
               <a

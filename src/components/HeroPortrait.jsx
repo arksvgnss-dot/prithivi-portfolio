@@ -38,16 +38,16 @@ export default function HeroPortrait() {
         <div className="absolute top-4 left-4 right-4 z-30 flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-cobalt text-[11px] font-medium text-[#0052ff] dark:text-blue-300">
             <span className="w-1.5 h-1.5 rounded-full bg-[#0052ff] dark:bg-blue-400" />
-            <span>{profile.company} · ACE III</span>
+            <span>{profile.company} · UI/UX</span>
           </span>
           <span className="px-2.5 py-1 rounded-full glass-chip text-[11px] font-medium text-zinc-600 dark:text-zinc-300">
-            3+ Yrs Exp
+            4+ Yrs Exp
           </span>
         </div>
 
         {/* Portrait Cutout */}
         <img
-          src="/assets/profile_photo_nobg.png"
+          src="/assets/prithivi/hero_portrait.png?v=2"
           alt={profile.name}
           className="relative z-10 w-[94%] sm:w-[92%] h-auto max-h-[88%] object-contain object-bottom translate-y-1 drop-shadow-[0_18px_36px_rgba(15,23,42,0.2)] dark:drop-shadow-[0_18px_36px_rgba(0,0,0,0.85)]"
           loading="eager"

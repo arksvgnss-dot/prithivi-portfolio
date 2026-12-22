@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { RotateCcw, Pin, ArrowUpRight, Film, Terminal } from 'lucide-react';
+import { RotateCcw, Pin } from 'lucide-react';
 import { profile } from '../data/resume';
 import { staggerContainer, staggerItem, EASE_OUT } from './Motion';
 
@@ -92,15 +92,17 @@ function Polaroid({
 
 const BOARD_ITEMS = [
   { id: 'photo_laugh', label: 'Mid-laugh Polaroid' },
-  { id: 'photo_stage', label: 'College stage Polaroid' },
-  { id: 'cinema_ticket', label: 'Movie Freak Screen' },
+  { id: 'photo_coldplay', label: 'Coldplay Night' },
+  { id: 'photo_driving', label: 'Forever Driving Partner' },
   { id: 'notepad', label: 'Off the clock Note' },
   { id: 'boarding_pass', label: 'IndiGo Boarding Pass' },
-  { id: 'photo_hackathon', label: 'Hackathon Days' },
-  { id: 'photo_talk', label: 'Sharing what I know' },
-  { id: 'photo_trichy', label: 'Trichy podium night' },
-  { id: 'sticky_note', label: '40 Tabs Sticky Note' },
-  { id: 'devtools_card', label: 'DevTools Console & Network' }
+  { id: 'vinyl_card', label: 'On Repeat • Apple Music' },
+  { id: 'photo_therapist', label: 'Gaming Therapist' },
+  { id: 'photo_sister', label: 'User #1: My Sister' },
+  { id: 'photo_cars', label: 'I Stop For Cars' },
+  { id: 'photo_veera', label: 'My Roommate, Veera' },
+  { id: 'photo_badminton', label: 'Badminton Reset' },
+  { id: 'sticky_note', label: '40 Tabs Sticky Note' }
 ];
 
 export default function LifeBeyondWorkBoard() {
@@ -108,7 +110,6 @@ export default function LifeBeyondWorkBoard() {
   const [unpinnedIds, setUnpinnedIds] = useState([]);
   const [hasMoved, setHasMoved] = useState(false);
   const [resetVersion, setResetVersion] = useState(0);
-  const [activeDevTab, setActiveDevTab] = useState('console');
 
   const isPinned = (id) => !unpinnedIds.includes(id);
 
@@ -148,7 +149,7 @@ export default function LifeBeyondWorkBoard() {
         }}
       />
 
-      {/* Top Interactive Bar: Hint/Pinned Tray Left + Reset Button Top-Right */}
+      {/* Top Interactive Bar */}
       <div className="relative z-40 flex flex-wrap items-center justify-between gap-3 mb-7">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#241306]/70 border border-white/15 text-[11px] font-heading font-semibold text-[#ffe8c8] backdrop-blur-sm shadow-xs">
@@ -177,7 +178,6 @@ export default function LifeBeyondWorkBoard() {
           </AnimatePresence>
         </div>
 
-        {/* Top-Right Corner Reset Button */}
         <motion.button
           type="button"
           onClick={handleResetBoard}
@@ -204,94 +204,59 @@ export default function LifeBeyondWorkBoard() {
         viewport={{ once: true, amount: 0.08 }}
         className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-7 lg:gap-8 items-start min-h-[360px]"
       >
-        {/* Column 1: Big Polaroid + College Stage Polaroid */}
+        {/* Column 1: Mid-laugh + Coldplay + Driving Partner */}
         <div className="md:col-span-4 lg:col-span-3 flex flex-col gap-8 items-center">
           <AnimatePresence>
             {isPinned('photo_laugh') && (
               <Polaroid
                 key="photo_laugh"
-                src="/assets/life_mid_laugh.jpg"
+                src="/assets/prithivi/life_mid_laugh.png"
                 caption="me, probably mid-laugh"
                 baseRotate={-4}
                 pinColor="red"
                 className="w-[220px] sm:w-[240px]"
+                imgClassName="object-[50%_40%]"
                 boardRef={boardRef}
                 onUnpin={() => handleUnpin('photo_laugh')}
                 onDragMoved={() => setHasMoved(true)}
               />
             )}
 
-            {isPinned('photo_stage') && (
+            {isPinned('photo_coldplay') && (
               <Polaroid
-                key="photo_stage"
-                src="/assets/feed_4.jpg"
-                caption="Back to college stage"
+                key="photo_coldplay"
+                src="/assets/prithivi/life_coldplay.png"
+                caption="Coldplay. Best night ever."
                 baseRotate={3}
                 pinColor="yellow"
                 className="w-[205px] sm:w-[220px]"
+                imgClassName="object-center"
                 boardRef={boardRef}
-                onUnpin={() => handleUnpin('photo_stage')}
+                onUnpin={() => handleUnpin('photo_coldplay')}
                 onDragMoved={() => setHasMoved(true)}
               />
             )}
 
-            {/* Real-Time Theater Screen - Movie Freak Card */}
-            {isPinned('cinema_ticket') && (
-              <motion.div
-                key="cinema_ticket"
-                layout
-                variants={staggerItem}
-                initial={{ opacity: 0, scale: 0.9, rotate: -2.5 }}
-                animate={{ opacity: 1, scale: 1, rotate: -2.5 }}
-                exit={{ opacity: 0, scale: 0.78, y: 24, rotate: -10, transition: { duration: 0.22 } }}
-                drag
-                dragConstraints={boardRef}
-                dragMomentum={false}
-                dragElastic={0.1}
-                onDragEnd={() => setHasMoved(true)}
-                whileHover={{ scale: 1.04, rotate: 0, y: -4, zIndex: 35, transition: { type: 'spring', stiffness: 320, damping: 22 } }}
-                whileDrag={{ scale: 1.06, rotate: 0, zIndex: 50, cursor: 'grabbing' }}
-                className="relative w-[225px] sm:w-[240px] bg-white p-2.5 pb-3 shadow-[0_28px_45px_-22px_rgba(60,30,0,0.55)] cursor-grab active:cursor-grabbing select-none group"
-              >
-                <PushPin color="red" onUnpin={() => handleUnpin('cinema_ticket')} label="Movie Freak Screen" />
-
-                {/* Real-Time Theater Screen Photo */}
-                <div className="relative w-full aspect-[16/10] overflow-hidden bg-zinc-950 pointer-events-none">
-                  <img
-                    src="/assets/cinema_theater_screen.jpg"
-                    alt="Movie theater screen view"
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                    draggable={false}
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/30"
-                  />
-                  <span className="absolute top-2 left-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/75 border border-white/20 text-[8.5px] font-heading font-bold uppercase tracking-[1.2px] text-[#ffd454] backdrop-blur-xs">
-                    <Film className="w-2.5 h-2.5" />
-                    <span>Personal Choice</span>
-                  </span>
-                </div>
-
-                {/* Caption & Personal Preference Note */}
-                <div className="pt-2.5 px-1 text-center">
-                  <div className="font-cork font-extrabold text-[19px] leading-none text-[#13233a]">
-                    movie freak
-                  </div>
-                  <p className="mt-1.5 font-cork font-semibold text-[13.5px] leading-[1.25] text-[#2b3a4e]">
-                    Personally, the movie experience itself is enough for me - not about the theatre hype.
-                  </p>
-                </div>
-              </motion.div>
+            {isPinned('photo_driving') && (
+              <Polaroid
+                key="photo_driving"
+                src="/assets/prithivi/life_driving_partner.png"
+                caption="My forever driving partner"
+                baseRotate={-2.5}
+                pinColor="purple"
+                className="w-[205px] sm:w-[220px]"
+                imgClassName="object-center"
+                boardRef={boardRef}
+                onUnpin={() => handleUnpin('photo_driving')}
+                onDragMoved={() => setHasMoved(true)}
+              />
             )}
           </AnimatePresence>
         </div>
 
-        {/* Column 2: Ruled Paper Notepad + Vinyl Record + Boarding Pass */}
+        {/* Column 2: Ruled Paper Notepad + Boarding Pass + Apple Music Vinyl */}
         <div className="md:col-span-8 lg:col-span-5 flex flex-col gap-8 items-center">
           <AnimatePresence>
-            {/* Lined Notepad Paper */}
             {isPinned('notepad') && (
               <motion.div
                 key="notepad"
@@ -314,7 +279,7 @@ export default function LifeBeyondWorkBoard() {
                   Off the clock
                 </p>
                 <h3 className="mt-1.5 font-cork font-extrabold text-[26px] sm:text-[30px] leading-[1.08] tracking-[-0.8px] text-[#13233a]">
-                  Hi, I&apos;m Ratnakumar. Not the work version.
+                  Hi, I&apos;m Prithivi. Not the work version.
                 </h3>
 
                 <div className="mt-4">
@@ -322,20 +287,58 @@ export default function LifeBeyondWorkBoard() {
                     Things I can&apos;t stop doing
                   </div>
                   <ul className="mt-1 space-y-0.5 pl-5 list-disc font-cork font-medium text-[15px] sm:text-[17px] leading-[31px] text-[#2b3a4e]">
-                    <li>Building weekend apps at 2 AM</li>
+                    <li>Life is short, Load another game</li>
                     <li>Long drives, music way too loud</li>
-                    <li>Hackathons are my adrenaline</li>
+                    <li>Racket is my weapon</li>
                   </ul>
                 </div>
 
                 <div className="mt-4">
                   <div className="font-cork font-semibold text-[20px] sm:text-[22px] text-[#13233a]">
-                    When I&apos;m not in VS Code
+                    When I&apos;m not in Figma
                   </div>
                   <ul className="mt-1 space-y-0.5 pl-5 list-disc font-cork font-medium text-[15px] sm:text-[17px] leading-[31px] text-[#2b3a4e]">
-                    <li>Music is on. Always.</li>
-                    <li>Asking &ldquo;can we automate this?&rdquo;</li>
+                    <li>Apple Music is on. Always.</li>
+                    <li>Asking &ldquo;but why?&rdquo; about everything</li>
                   </ul>
+                </div>
+              </motion.div>
+            )}
+
+            {/* Apple Music Vinyl Record Card */}
+            {isPinned('vinyl_card') && (
+              <motion.div
+                key="vinyl_card"
+                layout
+                variants={staggerItem}
+                initial={{ opacity: 0, scale: 0.92, rotate: -2 }}
+                animate={{ opacity: 1, scale: 1, rotate: -2 }}
+                exit={{ opacity: 0, scale: 0.8, y: 24, rotate: -8, transition: { duration: 0.22 } }}
+                drag
+                dragConstraints={boardRef}
+                dragMomentum={false}
+                dragElastic={0.1}
+                onDragEnd={() => setHasMoved(true)}
+                whileHover={{ rotate: 0, scale: 1.03, y: -4, zIndex: 35, transition: { type: 'spring', stiffness: 300, damping: 22 } }}
+                whileDrag={{ scale: 1.05, rotate: 0, zIndex: 50, cursor: 'grabbing' }}
+                className="relative flex items-center bg-[#18181b] text-white rounded-2xl p-4 pr-6 gap-4 shadow-[0_24px_34px_-18px_rgba(30,15,0,0.65)] border border-white/10 cursor-grab active:cursor-grabbing select-none"
+              >
+                <PushPin color="green" onUnpin={() => handleUnpin('vinyl_card')} label="On Repeat • Apple Music" />
+                <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-[#fb5c74] to-[#fa233b] flex items-center justify-center shadow-lg shrink-0">
+                  <img
+                    src="/assets/figma/apple_music_icon.svg"
+                    alt="Apple Music"
+                    className="w-9 h-9"
+                    draggable={false}
+                  />
+                </div>
+                <div className="space-y-0.5">
+                  <div className="font-cork font-extrabold text-xl leading-tight">On repeat</div>
+                  <div className="font-cork text-sm text-white/75">Apple Music</div>
+                  <div className="font-hand font-bold text-base text-[#ffd454]">music is life</div>
+                </div>
+                <div className="ml-2 w-12 h-12 rounded-full bg-zinc-950 border-2 border-zinc-700 flex items-center justify-center shrink-0 animate-spin-slow">
+                  <div className="w-4 h-4 rounded-full bg-[#fa233b] border-2 border-white/60" />
                 </div>
               </motion.div>
             )}
@@ -360,7 +363,6 @@ export default function LifeBeyondWorkBoard() {
               >
                 <PushPin color="red" onUnpin={() => handleUnpin('boarding_pass')} label="IndiGo Boarding Pass" />
                 <div className="flex rounded-[16px] overflow-hidden">
-                  {/* Main Ticket Left */}
                   <div className="flex-1 bg-white">
                     <div className="bg-[#010888] px-5 py-3 flex items-center justify-between text-white">
                       <span className="font-cork text-[26px] leading-none">Indigo</span>
@@ -372,14 +374,13 @@ export default function LifeBeyondWorkBoard() {
                     <div className="px-5 py-4 flex items-center justify-between gap-2">
                       <div>
                         <div className="font-cork font-extrabold text-[34px] sm:text-[38px] leading-none text-[#13233a]">
-                          IXM
+                          MAA
                         </div>
                         <div className="font-cork font-medium text-xs sm:text-sm text-[#4b5d72] mt-1">
-                          Madurai
+                          Chennai
                         </div>
                       </div>
 
-                      {/* Dashed route + plane icon */}
                       <div className="flex-1 flex items-center justify-center relative px-2">
                         <div className="w-full border-t-2 border-dashed border-[#d71920]/70" />
                         <div className="absolute bg-white rounded-full p-1">
@@ -424,19 +425,18 @@ export default function LifeBeyondWorkBoard() {
                           Home
                         </div>
                         <div className="font-cork font-bold text-sm text-[#13233a]">
-                          Tamil Nadu
+                          Both
                         </div>
                       </div>
                     </div>
                   </div>
 
-                  {/* Ticket Stub Right */}
                   <div className="w-[74px] sm:w-[86px] bg-[#fbf4e8] border-l-2 border-dashed border-[#13233a]/20 flex flex-col items-center justify-between py-4 px-2">
                     <span
                       className="font-cork font-bold text-xs tracking-wider text-[#010888] whitespace-nowrap"
                       style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
                     >
-                      IXM ⇄ HYD
+                      MAA ⇄ HYD
                     </span>
 
                     <div
@@ -453,102 +453,92 @@ export default function LifeBeyondWorkBoard() {
           </AnimatePresence>
         </div>
 
-        {/* Column 3: Grid of Hackathon, Mentoring & Sticky Note */}
+        {/* Column 3: Grid of Gaming, Sister, Cars, Veera, Badminton & Sticky Note */}
         <div className="md:col-span-12 lg:col-span-4 grid grid-cols-2 lg:grid-cols-2 gap-6 items-center justify-items-center">
           <AnimatePresence>
-            {isPinned('photo_hackathon') && (
+            {isPinned('photo_therapist') && (
               <Polaroid
-                key="photo_hackathon"
-                src="/assets/uyir_hackathon_days_2025.jpg"
-                caption="Hackathon Days"
+                key="photo_therapist"
+                src="/assets/prithivi/life_gaming_therapist.png"
+                caption="My therapist has a power button"
                 baseRotate={4}
+                pinColor="green"
+                className="w-[180px] sm:w-[196px]"
+                imgClassName="object-center"
+                boardRef={boardRef}
+                onUnpin={() => handleUnpin('photo_therapist')}
+                onDragMoved={() => setHasMoved(true)}
+              />
+            )}
+
+            {isPinned('photo_sister') && (
+              <Polaroid
+                key="photo_sister"
+                src="/assets/prithivi/life_sister.png"
+                caption="user #1: my sister"
+                baseRotate={-3}
+                pinColor="blue"
+                className="w-[180px] sm:w-[196px]"
+                imgClassName="object-center"
+                boardRef={boardRef}
+                onUnpin={() => handleUnpin('photo_sister')}
+                onDragMoved={() => setHasMoved(true)}
+              />
+            )}
+
+            {isPinned('photo_cars') && (
+              <Polaroid
+                key="photo_cars"
+                src="/assets/prithivi/life_cars.png"
+                caption="I stop for cars. always."
+                baseRotate={-2}
+                pinColor="yellow"
+                className="w-[180px] sm:w-[196px]"
+                imgClassName="object-center"
+                boardRef={boardRef}
+                onUnpin={() => handleUnpin('photo_cars')}
+                onDragMoved={() => setHasMoved(true)}
+              />
+            )}
+
+            {isPinned('photo_veera') && (
+              <Polaroid
+                key="photo_veera"
+                src="/assets/prithivi/life_veera.png"
+                caption="my roommate, Veera"
+                baseRotate={3}
                 pinColor="red"
                 className="w-[180px] sm:w-[196px]"
-                imgClassName="object-[50%_58%]"
+                imgClassName="object-center"
                 boardRef={boardRef}
-                onUnpin={() => handleUnpin('photo_hackathon')}
+                onUnpin={() => handleUnpin('photo_veera')}
                 onDragMoved={() => setHasMoved(true)}
               />
             )}
 
-            {isPinned('photo_talk') && (
+            {isPinned('photo_badminton') && (
               <Polaroid
-                key="photo_talk"
-                src="/assets/vcet_placement_talk_presentation_2026.jpg"
-                caption="Sharing what I know"
-                baseRotate={-3}
-                pinColor="purple"
+                key="photo_badminton"
+                src="/assets/prithivi/life_badminton.png"
+                caption="Badminton, my reset button"
+                baseRotate={-3.5}
+                pinColor="blue"
                 className="w-[180px] sm:w-[196px]"
+                imgClassName="object-center"
                 boardRef={boardRef}
-                onUnpin={() => handleUnpin('photo_talk')}
+                onUnpin={() => handleUnpin('photo_badminton')}
                 onDragMoved={() => setHasMoved(true)}
               />
             )}
 
-            {isPinned('photo_trichy') && (
-              <motion.figure
-                key="photo_trichy"
-                layout
-                variants={staggerItem}
-                initial={{ opacity: 0, scale: 0.92, rotate: -2 }}
-                animate={{ opacity: 1, scale: 1, rotate: -2 }}
-                exit={{ opacity: 0, scale: 0.78, y: 24, rotate: -10, transition: { duration: 0.22 } }}
-                drag
-                dragConstraints={boardRef}
-                dragMomentum={false}
-                dragElastic={0.1}
-                onDragEnd={() => setHasMoved(true)}
-                whileHover={{
-                  scale: 1.04,
-                  rotate: 0,
-                  y: -4,
-                  zIndex: 35,
-                  transition: { type: 'spring', stiffness: 320, damping: 22 }
-                }}
-                whileDrag={{
-                  scale: 1.06,
-                  rotate: 0,
-                  zIndex: 50,
-                  cursor: 'grabbing'
-                }}
-                className="col-span-2 relative w-full max-w-[395px] bg-white p-2.5 pb-3 shadow-[0_28px_45px_-22px_rgba(60,30,0,0.55)] cursor-grab active:cursor-grabbing select-none"
-              >
-                <PushPin color="blue" onUnpin={() => handleUnpin('photo_trichy')} label="Trichy podium night" />
-                <div className="grid grid-cols-2 gap-2 pointer-events-none">
-                  <div className="aspect-[4/3.4] overflow-hidden bg-zinc-200 rounded-[2px]">
-                    <img
-                      src="/assets/trichy_podium_1.jpg"
-                      alt="Trichy podium night presentation screen"
-                      className="w-full h-full object-cover object-[42%_22%]"
-                      loading="lazy"
-                      draggable={false}
-                    />
-                  </div>
-                  <div className="aspect-[4/3.4] overflow-hidden bg-zinc-200 rounded-[2px]">
-                    <img
-                      src="/assets/trichy_podium_2.jpg"
-                      alt="Trichy podium night City Corporation pitch"
-                      className="w-full h-full object-cover object-[45%_32%]"
-                      loading="lazy"
-                      draggable={false}
-                    />
-                  </div>
-                </div>
-                <figcaption className="pt-2.5 pb-0.5 text-center font-hand font-bold text-[19px] sm:text-[21px] leading-[1.1] text-[#2b3a4e]">
-                  Trichy podium night
-                </figcaption>
-              </motion.figure>
-            )}
-
-            {/* Purple Sticky Note */}
             {isPinned('sticky_note') && (
               <motion.div
                 key="sticky_note"
                 layout
                 variants={staggerItem}
-                initial={{ opacity: 0, scale: 0.9, rotate: -3.5 }}
-                animate={{ opacity: 1, scale: 1, rotate: -3.5 }}
-                exit={{ opacity: 0, scale: 0.78, y: 20, rotate: -12, transition: { duration: 0.22 } }}
+                initial={{ opacity: 0, scale: 0.9, rotate: 3 }}
+                animate={{ opacity: 1, scale: 1, rotate: 3 }}
+                exit={{ opacity: 0, scale: 0.78, y: 20, rotate: 12, transition: { duration: 0.22 } }}
                 drag
                 dragConstraints={boardRef}
                 dragMomentum={false}
@@ -556,9 +546,8 @@ export default function LifeBeyondWorkBoard() {
                 onDragEnd={() => setHasMoved(true)}
                 whileHover={{ rotate: 0, scale: 1.04, y: -4, zIndex: 35, transition: { type: 'spring', stiffness: 300, damping: 20 } }}
                 whileDrag={{ scale: 1.06, rotate: 0, zIndex: 50, cursor: 'grabbing' }}
-                className="col-span-2 relative bg-[#d9ccff] w-full max-w-[235px] p-5 rounded-tl-[4px] rounded-tr-[4px] rounded-bl-[4px] rounded-br-[20px] shadow-[0_22px_35px_-18px_rgba(60,30,0,0.55)] cursor-grab active:cursor-grabbing select-none"
+                className="relative bg-[#d9ccff] w-full max-w-[196px] p-5 rounded-tl-[4px] rounded-tr-[4px] rounded-bl-[4px] rounded-br-[20px] shadow-[0_22px_35px_-18px_rgba(60,30,0,0.55)] cursor-grab active:cursor-grabbing select-none"
               >
-                {/* Translucent Masking Tape (click to unpin) */}
                 <button
                   type="button"
                   onPointerDown={(e) => e.stopPropagation()}
@@ -574,118 +563,11 @@ export default function LifeBeyondWorkBoard() {
                     Unpin
                   </span>
                 </button>
-                <div className="font-cork text-[26px] leading-[1.12] text-[#13233a]">
+                <div className="font-cork text-[22px] leading-[1.12] text-[#13233a]">
                   My brain has 40 tabs open.
                 </div>
-                <div className="mt-2 font-cork font-bold text-[12px] tracking-[1.5px] uppercase text-[#13233a]/65">
-                  Builder.<br />Mostly curiosity.
-                </div>
-              </motion.div>
-            )}
-
-            {/* DevTools Console & Network Card */}
-            {isPinned('devtools_card') && (
-              <motion.div
-                key="devtools_card"
-                layout
-                variants={staggerItem}
-                initial={{ opacity: 0, scale: 0.9, rotate: 2 }}
-                animate={{ opacity: 1, scale: 1, rotate: 2 }}
-                exit={{ opacity: 0, scale: 0.78, y: 20, rotate: 10, transition: { duration: 0.22 } }}
-                drag
-                dragConstraints={boardRef}
-                dragMomentum={false}
-                dragElastic={0.1}
-                onDragEnd={() => setHasMoved(true)}
-                whileHover={{ rotate: 0, scale: 1.03, y: -4, zIndex: 35, transition: { type: 'spring', stiffness: 300, damping: 20 } }}
-                whileDrag={{ scale: 1.05, rotate: 0, zIndex: 50, cursor: 'grabbing' }}
-                className="col-span-2 relative w-full max-w-[395px] rounded-[12px] bg-[#1e1f22] border border-white/15 shadow-[0_24px_38px_-18px_rgba(10,12,20,0.8)] cursor-grab active:cursor-grabbing select-none overflow-visible mt-1"
-              >
-                <PushPin color="green" onUnpin={() => handleUnpin('devtools_card')} label="DevTools Console & Network" />
-
-                {/* Chrome DevTools Tab Header */}
-                <div className="flex items-center justify-between px-3 py-2 bg-[#282a2e] rounded-t-[11px] border-b border-white/10">
-                  <div className="flex items-center gap-1 text-[10.5px] font-mono">
-                    <span className="px-2 py-0.5 text-white/40 hidden sm:inline">Elements</span>
-                    <button
-                      type="button"
-                      onPointerDown={(e) => e.stopPropagation()}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setActiveDevTab('console');
-                      }}
-                      className={`px-2 py-0.5 rounded-t border-b-2 transition-colors cursor-pointer ${
-                        activeDevTab === 'console'
-                          ? 'text-[#7cc4ff] border-[#7cc4ff] bg-white/[0.06] font-semibold'
-                          : 'text-white/60 border-transparent hover:text-white'
-                      }`}
-                    >
-                      Console
-                    </button>
-                    <button
-                      type="button"
-                      onPointerDown={(e) => e.stopPropagation()}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setActiveDevTab('network');
-                      }}
-                      className={`px-2 py-0.5 rounded-t border-b-2 transition-colors cursor-pointer ${
-                        activeDevTab === 'network'
-                          ? 'text-[#34d399] border-[#34d399] bg-white/[0.06] font-semibold'
-                          : 'text-white/60 border-transparent hover:text-white'
-                      }`}
-                    >
-                      Network
-                    </button>
-                  </div>
-                  <span className="inline-flex items-center gap-1 text-[9.5px] font-mono text-emerald-400">
-                    <Terminal className="w-3 h-3" />
-                    <span>200 OK</span>
-                  </span>
-                </div>
-
-                {/* DevTools Panel Content */}
-                <div className="p-3.5 font-mono text-[11px] space-y-1.5 text-white/85">
-                  {activeDevTab === 'console' ? (
-                    <>
-                      <div className="flex items-center gap-1.5 text-[#7cc4ff]">
-                        <span className="opacity-60">&gt;</span>
-                        <span>console.log(&quot;debugging IRL&quot;)</span>
-                      </div>
-                      <div className="pl-3 text-emerald-300/90 text-[10.5px]">
-                        ← &quot;0 uncaught errors • inspecting packets&quot;
-                      </div>
-                      <div className="pt-1 flex items-center justify-between text-[10px] text-white/50 border-t border-white/[0.06]">
-                        <span>XHR / Fetch • 3 calls clean</span>
-                        <span className="text-[#ffd454]">12ms</span>
-                      </div>
-                    </>
-                  ) : (
-                    <>
-                      <div className="flex items-center justify-between gap-2 text-[10.5px]">
-                        <span className="text-emerald-400 truncate">GET /api/coffee-refill</span>
-                        <span className="text-emerald-300 shrink-0">200 • 14ms</span>
-                      </div>
-                      <div className="flex items-center justify-between gap-2 text-[10.5px]">
-                        <span className="text-[#7cc4ff] truncate">POST /prod/ship-feature</span>
-                        <span className="text-[#7cc4ff] shrink-0">201 • 42ms</span>
-                      </div>
-                      <div className="flex items-center justify-between gap-2 text-[10.5px] pt-0.5 border-t border-white/[0.06] text-white/55">
-                        <span>WS /devtools-resident</span>
-                        <span className="text-[#ffd454]">101 Active</span>
-                      </div>
-                    </>
-                  )}
-                </div>
-
-                {/* Handwritten Caption Footer */}
-                <div className="px-3.5 py-2 bg-[#16171a] rounded-b-[11px] border-t border-white/[0.08] flex items-center justify-between">
-                  <span className="font-cork font-bold text-[15px] text-[#ffd454]">
-                    Lived in Console &amp; Network tab
-                  </span>
-                  <span className="text-[9px] font-mono uppercase tracking-wider text-white/45">
-                    F12
-                  </span>
+                <div className="mt-2 font-cork font-bold text-[11px] tracking-[1.4px] uppercase text-[#13233a]/65">
+                  Overthinker.<br />Mostly curiosity.
                 </div>
               </motion.div>
             )}
@@ -693,9 +575,8 @@ export default function LifeBeyondWorkBoard() {
         </div>
       </motion.div>
 
-      {/* Bottom Right Hint */}
       <p className="relative z-10 mt-8 text-center lg:text-right font-hand text-[22px] sm:text-[25px] text-[#ffe4c9] drop-shadow-[0_1px_3px_rgba(40,20,0,0.4)]">
-        When i am not coding i usually build something anyway : )
+        When i am not in design i usually make noise : )
       </p>
     </motion.div>
   );

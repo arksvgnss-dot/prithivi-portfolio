@@ -2,10 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const CRITICAL_ASSETS = [
-  '/assets/figma/hero_suit_bg.jpg',
-  '/assets/profile_photo_nobg.png',
-  '/assets/header-avatar.png',
-  '/assets/figma/waving_hand.png'
+  '/assets/prithivi/hero_portrait.png?v=2',
+  '/assets/prithivi/id_badge.png',
+  '/assets/prithivi/avatar.png',
+  '/assets/prithivi/waving_hand.png'
 ];
 
 function getStageQuote(pct) {
@@ -107,7 +107,7 @@ export default function Preloader({ onComplete }) {
             </div>
 
             <div className="mt-2 font-heading font-medium text-[22px] sm:text-[25px] tracking-[1.25px] text-white uppercase">
-              RATNAKUMAR A
+              PRITHIVI KANNAH
             </div>
 
             <div className="mt-6 w-full h-[9px] rounded-full bg-[#3c3c3c] shadow-[0_4px_4px_rgba(0,0,0,0.25)] overflow-hidden">

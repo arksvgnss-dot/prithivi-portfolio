@@ -17,7 +17,7 @@ export default function Footer() {
               <span>{profile.name}</span>
             </div>
             <p className="text-xs text-zinc-500 dark:text-white/55 max-w-md">
-              Associate Cloud Engineer III @ NexTurn
+              UI/UX &amp; Product Designer @ {profile.company}
             </p>
           </div>
 

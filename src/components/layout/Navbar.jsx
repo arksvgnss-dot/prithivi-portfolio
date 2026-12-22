@@ -109,9 +109,9 @@ export default function Navbar() {
         >
           <div className="relative w-[26px] h-[26px] md:w-[clamp(24px,1.55vw,28px)] md:h-[clamp(24px,1.55vw,28px)] rounded-full overflow-hidden bg-[#2b080d] shrink-0">
             <img
-              src="/assets/header-avatar.png"
+              src="/assets/prithivi/avatar.png"
               alt={profile.name}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-top"
               draggable={false}
             />
           </div>

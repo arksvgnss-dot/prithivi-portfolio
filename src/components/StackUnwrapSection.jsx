@@ -4,167 +4,127 @@ import { Sparkles, PackageOpen, RotateCcw } from 'lucide-react';
 import { Reveal, EASE_OUT } from './Motion';
 
 const STACK_TOOLS = [
-  // Outer Arch (11 tools)
-  {
-    id: 'react',
-    name: 'React',
-    category: 'Frontend',
-    bg: '#0d1b2a',
-    x: 83,
-    y: 371,
-    note: 'Core library for scalable healthcare, fintech, and enterprise web interfaces.',
-    iconSrc: '/assets/stack/react.svg'
-  },
-  {
-    id: 'typescript',
-    name: 'TypeScript',
-    category: 'Language',
-    bg: '#007acc',
-    x: 79,
-    y: 286,
-    note: 'Strict type safety across complex RTK Query pipelines and AG Grid data tables.',
-    iconSrc: '/assets/stack/typescript.svg'
-  },
-  {
-    id: 'java',
-    name: 'Java',
-    category: 'Backend',
-    bg: '#ffffff',
-    x: 119,
-    y: 205,
-    note: 'Object-oriented backend engineering, clean business logic, and API performance tuning.',
-    iconSrc: '/assets/stack/java.svg'
-  },
-  {
-    id: 'springboot',
-    name: 'Spring Boot',
-    category: 'Microservices',
-    bg: '#142611',
-    x: 199,
-    y: 138,
-    note: 'Production REST microservices, JPA/Hibernate persistence, and role-based security.',
-    iconSrc: '/assets/stack/springboot.svg'
-  },
-  {
-    id: 'redux',
-    name: 'Redux',
-    category: 'State',
-    bg: '#ffffff',
-    x: 316,
-    y: 91,
-    note: 'Predictable global state & RTK Query caching for real-time healthcare dashboards.',
-    iconSrc: '/assets/stack/redux.svg'
-  },
-  {
-    id: 'nextjs',
-    name: 'Next.js',
-    category: 'Framework',
-    bg: '#ffffff',
-    x: 450,
-    y: 75,
-    note: 'Fast SSR/SSG web apps, clean routing, and SEO-ready modern React experiences.',
-    iconSrc: '/assets/stack/nextjs.svg'
-  },
-  {
-    id: 'tailwind',
-    name: 'Tailwind',
-    category: 'Styling',
-    bg: '#0f172a',
-    x: 584,
-    y: 91,
-    note: 'Rapid design-system tokens, responsive grids, and crisp dark/light theme surfaces.',
-    iconSrc: '/assets/stack/tailwind.svg'
-  },
+  // Outer Arch (9 UI/UX, AI & Product Design tools)
   {
     id: 'figma',
     name: 'Figma',
     category: 'UI/UX',
     bg: '#1E1E1E',
-    x: 701,
-    y: 138,
-    note: 'Where every screen begins: user flows, component systems, and visual prototypes.',
+    x: 110,
+    y: 340,
+    note: 'Primary workspace for user flows, wireframes, design systems, and high-fidelity UI.',
     iconSrc: '/assets/stack/figma.svg'
   },
   {
     id: 'gemini',
     name: 'Gemini AI',
-    category: 'AI / LLM',
+    category: 'AI Research',
     bg: '#131722',
-    x: 781,
-    y: 205,
-    note: 'Powers automated SOW contract extraction, financial checks, and smart summaries.',
+    x: 135,
+    y: 230,
+    note: 'Accelerates UX research synthesis, pattern discovery, and prompt-driven ideation.',
     iconSrc: '/assets/stack/gemini.svg'
   },
   {
     id: 'claude',
     name: 'Claude',
-    category: 'AI Partner',
+    category: 'UX Writing',
     bg: '#D97757',
-    x: 821,
-    y: 286,
-    note: 'Architecture brainstorming, code reviews, and pressure-testing complex edge cases.',
+    x: 225,
+    y: 140,
+    note: 'Refines interface copy, microcopy clarity, and structured case study narratives.',
     iconSrc: '/assets/stack/claude.svg'
   },
   {
-    id: 'github',
-    name: 'GitHub CI',
-    category: 'DevOps',
+    id: 'tailwind',
+    name: 'Tailwind',
+    category: 'Design Tokens',
     bg: '#0f172a',
-    x: 817,
-    y: 371,
-    note: 'Automated GitHub Actions build, lint, test, and zero-downtime cloud releases.',
-    iconSrc: '/assets/stack/githubactions.svg'
+    x: 335,
+    y: 90,
+    note: 'Translates spacing, color, and type systems cleanly for developer handoff.',
+    iconSrc: '/assets/stack/tailwind.svg'
   },
-
-  // Inner Arch (5 tools)
+  {
+    id: 'react',
+    name: 'React',
+    category: 'Handoff',
+    bg: '#0d1b2a',
+    x: 450,
+    y: 75,
+    note: 'Collaborating closely with engineering teams on modular component specs.',
+    iconSrc: '/assets/stack/react.svg'
+  },
   {
     id: 'mui',
     name: 'Material UI',
-    category: 'UI Kit',
+    category: 'UI System',
     bg: '#ffffff',
-    x: 233,
-    y: 275,
-    note: 'Enterprise component system customized for consistent healthcare & fintech apps.',
+    x: 565,
+    y: 90,
+    note: 'Consistent B2B and enterprise component patterns for scalable product interfaces.',
     iconSrc: '/assets/stack/mui.svg'
   },
   {
-    id: 'mongodb',
-    name: 'MongoDB',
-    category: 'Database',
-    bg: '#0d2b1c',
-    x: 305,
-    y: 196,
-    note: 'Flexible NoSQL document schemas for billing records, logs, and AI extractions.',
-    iconSrc: '/assets/stack/mongodb.svg'
+    id: 'nextjs',
+    name: 'Next.js',
+    category: 'Web UX',
+    bg: '#ffffff',
+    x: 675,
+    y: 140,
+    note: 'Responsive web product layouts aligned with modern frontend architecture.',
+    iconSrc: '/assets/stack/nextjs.svg'
   },
   {
-    id: 'mediapipe',
-    name: 'MediaPipe',
-    category: 'Vision AI',
+    id: 'typescript',
+    name: 'TypeScript',
+    category: 'Specs',
+    bg: '#007acc',
+    x: 765,
+    y: 230,
+    note: 'Clear component state definitions and predictable edge-case handoff.',
+    iconSrc: '/assets/stack/typescript.svg'
+  },
+  {
+    id: 'github',
+    name: 'GitHub',
+    category: 'Delivery',
+    bg: '#0f172a',
+    x: 790,
+    y: 340,
+    note: 'Design QA, review cycles, and cross-functional collaboration through launch.',
+    iconSrc: '/assets/stack/githubactions.svg'
+  },
+
+  // Inner Arch (3 core design pillars)
+  {
+    id: 'lottie',
+    name: 'Figma to Lottie',
+    category: 'Motion',
+    bg: '#1E1E1E',
+    x: 280,
+    y: 230,
+    note: 'Certified Figma to Lottie micro-interactions and lightweight vector animations.',
+    iconSrc: '/assets/stack/figma.svg'
+  },
+  {
+    id: 'vision',
+    name: 'AI Prototyping',
+    category: 'AI Craft',
     bg: '#0c1c20',
     x: 450,
-    y: 160,
-    note: '33-point landmark pose & gesture tracking rendered smoothly on HTML5 Canvas.',
+    y: 170,
+    note: 'Exploring layout variations, interaction patterns, and rapid concept validation.',
     iconSrc: '/assets/stack/mediapipe.svg'
   },
   {
-    id: 'mysql',
-    name: 'MySQL',
-    category: 'Database',
+    id: 'testing',
+    name: 'API & QA Flow',
+    category: 'Support',
     bg: '#ffffff',
-    x: 595,
-    y: 196,
-    note: 'Relational integrity, indexed queries, and JPA/Hibernate entity tuning.',
-    iconSrc: '/assets/stack/mysql.svg'
-  },
-  {
-    id: 'postman',
-    name: 'Postman',
-    category: 'API QA',
-    bg: '#ffffff',
-    x: 667,
-    y: 275,
-    note: 'Contract testing, Swagger verification, and latency profiling across endpoints.',
+    x: 620,
+    y: 230,
+    note: 'Partnering with devs on states, validation rules, and seamless implementation.',
     iconSrc: '/assets/stack/postman.svg'
   }
 ];
@@ -219,7 +179,7 @@ export default function StackUnwrapSection() {
           </h2>
 
           <p className="mt-4 font-heading text-sm sm:text-[16px] leading-[26px] text-zinc-600 dark:text-[#aba9a9]">
-            {STACK_TOOLS.length} tools and technologies I build with daily — from the first wireframe to cloud production.
+            {STACK_TOOLS.length} tools and workflows I design with daily — from UX research to developer handoff.
           </p>
         </div>
       </Reveal>
@@ -474,13 +434,13 @@ export default function StackUnwrapSection() {
                   <rect x="-9" y="-7" width="18" height="13" rx="5" fill="#ffe599" stroke="#b08236" strokeWidth="1.5" />
                 </g>
 
-                {/* Monogram Gift Tag "R." */}
+                {/* Monogram Gift Tag "P." */}
                 <path d="M200 112 C 214 124, 222 140, 230 150" fill="none" stroke="#e3b65e" strokeWidth="1.5" />
                 <g transform="translate(232 150) rotate(-14)">
                   <path d="M0 0 H34 L42 10 L34 20 H0 Z" fill="#fff7e6" stroke="#d9c6a1" strokeWidth="1" />
                   <circle cx="35" cy="10" r="2.4" fill="none" stroke="#c79b52" strokeWidth="1.2" />
                   <text x="15" y="14.5" textAnchor="middle" fontFamily="Bricolage Grotesque, sans-serif" fontWeight="700" fontSize="12" fill="#531219">
-                    R.
+                    P.
                   </text>
                 </g>
               </motion.g>
@@ -536,8 +496,8 @@ export default function StackUnwrapSection() {
                   className="text-xs sm:text-sm font-heading text-zinc-500 dark:text-white/55 text-center"
                 >
                   {unwrapped
-                    ? 'Hover or click any tool badge to see how I use it in production.'
-                    : 'Click the gift box or tap below to unwrap my engineering & AI toolkit.'}
+                    ? 'Hover or click any tool badge to see how I use it in my design workflow.'
+                    : 'Click the gift box or tap below to unwrap my design & AI toolkit.'}
                 </motion.p>
               )}
             </AnimatePresence>

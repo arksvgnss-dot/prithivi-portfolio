@@ -26,7 +26,7 @@ export default function RotatingCircleBadge({ className = '' }) {
             className="font-heading uppercase"
           >
             <textPath href="#circleBadgePath" startOffset="0%" textLength="402">
-              • FULLSTACK • CLOUD • AI &amp; VISION • UI/UX •
+              • SOFTWARE • AI&amp;VISION • UI/UXDESIGN • IEDC LEAD •
             </textPath>
           </text>
         </svg>

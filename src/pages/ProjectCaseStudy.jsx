@@ -250,7 +250,38 @@ export default function ProjectCaseStudy() {
               </div>
             )}
 
-            {/* 4. Key Features & Outcomes */}
+            {/* 3. UX Methods & Case Study Artifacts (if applicable) */}
+            {project.uxMethods && project.uxMethods.length > 0 && (
+              <div className="space-y-4">
+                <h2 className="font-display text-3xl sm:text-[42px] leading-none tracking-[1.5px] uppercase text-[#d91428] dark:text-[#ff1e1e]">
+                  UX Case Study Methods
+                </h2>
+                <div className="flex flex-wrap gap-2.5">
+                  {project.uxMethods.map((method) => (
+                    <span
+                      key={method}
+                      className="px-4 py-2 rounded-full glass-crimson font-heading font-semibold text-xs sm:text-sm text-zinc-900 dark:text-white"
+                    >
+                      {method}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* 4. Impacts and Results (if applicable) */}
+            {project.impacts && (
+              <div className="space-y-3">
+                <h2 className="font-display text-3xl sm:text-[42px] leading-none tracking-[1.5px] uppercase text-[#d91428] dark:text-[#ff1e1e]">
+                  Impacts &amp; Results
+                </h2>
+                <p className="font-heading text-sm sm:text-[17px] leading-[1.75] text-zinc-700 dark:text-[#c6c6c6]">
+                  {project.impacts}
+                </p>
+              </div>
+            )}
+
+            {/* 5. Key Features & Outcomes */}
             {project.features && project.features.length > 0 && (
               <div className="space-y-4">
                 <h2 className="font-display text-3xl sm:text-[42px] leading-none tracking-[1.5px] uppercase text-[#d91428] dark:text-[#ff1e1e]">
@@ -392,7 +423,7 @@ export default function ProjectCaseStudy() {
             </h2>
 
             <p className="font-heading text-sm sm:text-base text-[#ffd454]">
-              Engineered by Ratnakumar A
+              Designed by Prithivi Kannah
             </p>
 
             <div className="pt-2 flex flex-wrap items-center justify-center gap-3">

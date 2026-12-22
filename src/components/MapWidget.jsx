@@ -23,7 +23,7 @@ export default function MapWidget({ item }) {
 
   return (
     <a
-      href={item.href || "https://www.google.com/maps/@9.8399616,78.4832344,13z"}
+      href={item.href || "https://www.google.com/maps/@13.0827,80.2707,12z"}
       target="_blank"
       rel="noopener noreferrer"
       className="group relative block w-full h-[220px] rounded-2xl overflow-hidden glass-surface"
@@ -54,7 +54,7 @@ export default function MapWidget({ item }) {
         <div className="flex items-center justify-between gap-2">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg glass-chip bg-white/85 dark:bg-black/65 text-zinc-900 dark:text-zinc-100 text-xs font-medium">
             <MapPin className="w-3.5 h-3.5 text-[#e6192e]" strokeWidth={1.75} />
-            <span>Sivaganga, Tamil Nadu</span>
+            <span>Chennai, Tamil Nadu</span>
           </div>
 
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg glass-chip bg-white/85 dark:bg-black/65 text-zinc-700 dark:text-zinc-200 text-xs font-medium tabular-nums">
@@ -65,7 +65,7 @@ export default function MapWidget({ item }) {
 
         <div className="flex items-end justify-between gap-2">
           <div className="px-2.5 py-1 rounded-lg glass-chip bg-white/85 dark:bg-black/65 text-zinc-600 dark:text-zinc-400 text-[11px] font-medium tabular-nums">
-            9.84° N, 78.48° E · UTC+5:30
+            13.08° N, 80.27° E · UTC+5:30
           </div>
 
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg glass-chip bg-white/90 dark:bg-black/80 group-hover:bg-[#e6192e] text-zinc-800 dark:text-zinc-200 group-hover:text-white text-xs font-medium group-hover:border-[#e6192e] transition-colors">
