@@ -178,22 +178,22 @@ export default function Experience() {
             </div>
 
             {/* Right: Story Philosophy + Signature */}
-            <div className="space-y-4 text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-[#c6c6c6]">
+            <div className="space-y-3.5 text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-[#c6c6c6]">
               <p>
-                I started my journey building fullstack applications and backend services, exploring interfaces, component architecture, and clean problem-solving. Over the past 3+ years, I&apos;ve worked across healthcare platforms, fintech analytics, and cloud workflows—understanding how every layer connects and works together.
+                I started my journey building fullstack web apps and backend services—learning how clean UI architecture and scalable APIs connect. Over 3+ years, I&apos;ve delivered healthcare, fintech, and cloud platforms built for real-world scale.
               </p>
               <p>
-                With time, my focus shifted from just writing code to crafting clear, responsive user journeys. That&apos;s when I began seeing myself as a product-minded engineer—bridging frontend polish with resilient Java &amp; Spring Boot APIs.
+                Over time, my focus grew from writing code to crafting responsive user journeys—bridging polished React interfaces with resilient Java &amp; Spring Boot microservices.
               </p>
               <p>
-                Today, I integrate AI workflows like Gemini AI contract parsing and 33-point MediaPipe computer vision into real-world React applications—focusing on how people actually interact, decide, and get work done faster.
+                Today, I integrate Gemini AI contract parsing and 33-point MediaPipe computer vision into React apps to help teams work and decide faster.
               </p>
               <p>
-                My goal is to keep growing by combining resilient backend architecture with fast, intuitive frontends—building software that feels reliable, scalable, and genuinely useful.
+                My goal is to pair strong backend engineering with intuitive frontends—building software that feels fast, reliable, and genuinely useful.
               </p>
 
               {/* Handwritten Crimson Signature */}
-              <div className="pt-2">
+              <div className="pt-1">
                 <img
                   src="/assets/ratnakumar_signature_red.png"
                   alt="Ratnakumar A signature"
