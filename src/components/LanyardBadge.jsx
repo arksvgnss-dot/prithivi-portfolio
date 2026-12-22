@@ -107,13 +107,13 @@ export default function LanyardBadge() {
             <div className="flex items-end justify-between gap-2">
               <div>
                 <div
-                  className={`font-display text-[22px] leading-[0.95] tracking-wide ${
+                  className={`font-display text-[19px] sm:text-[20.5px] leading-[0.96] tracking-wide ${
                     isDark ? 'text-white' : 'text-[#12090a]'
                   }`}
                 >
                   RATNAKUMAR
                   <br />
-                  A.
+                  ATHINARAYANAN
                 </div>
                 <div
                   className={`mt-1 text-[9px] font-heading font-medium ${
