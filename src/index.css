@@ -213,10 +213,22 @@
     inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
 }
 
+@keyframes shimmer-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
 .shimmer-btn::before {
   content: "";
   position: absolute;
-  inset: -120%;
+  top: 50%;
+  left: 50%;
+  width: 220%;
+  aspect-ratio: 1;
   background: conic-gradient(
     from 90deg,
     rgba(230, 25, 46, 0) 0%,
@@ -224,7 +236,8 @@
     rgba(230, 25, 46, 0) 35%,
     rgba(230, 25, 46, 0) 100%
   );
-  animation: spin-slow 4s linear infinite;
+  animation: shimmer-spin 4s linear infinite;
+  will-change: transform;
   opacity: 0.75;
   pointer-events: none;
 }
@@ -298,16 +311,17 @@
 /* Gentle hanging lanyard sway */
 @keyframes lanyardSway {
   0%, 100% {
-    transform: rotate(-1.4deg);
+    transform: rotate(-2.2deg);
   }
   50% {
-    transform: rotate(1.4deg);
+    transform: rotate(2.2deg);
   }
 }
 
 .animate-lanyard {
   transform-origin: top center;
   animation: lanyardSway 5.5s ease-in-out infinite;
+  will-change: transform;
 }
 
 /* Radar ring */
@@ -555,11 +569,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-spin-slow,
-  .animate-lanyard,
   .animate-radar-ring,
-  .wc-track,
-  .shimmer-btn::before {
+  .wc-track {
     animation: none !important;
   }
 }

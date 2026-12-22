@@ -8,23 +8,10 @@ export default function LanyardBadge() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: -36, rotate: -6 }}
-      animate={{
-        opacity: 1,
-        y: 0,
-        rotate: [-2.2, 2.2, -2.2]
-      }}
-      transition={{
-        opacity: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-        y: { type: 'spring', stiffness: 180, damping: 16 },
-        rotate: {
-          repeat: Infinity,
-          duration: 5.5,
-          ease: 'easeInOut'
-        }
-      }}
+      initial={{ opacity: 0, y: -32 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       whileHover={{
-        rotate: 0,
         scale: 1.03,
         y: 4,
         transition: { type: 'spring', stiffness: 320, damping: 20 }
@@ -33,6 +20,10 @@ export default function LanyardBadge() {
       style={{ transformOrigin: 'top center' }}
       className="relative flex flex-col items-center select-none cursor-grab active:cursor-grabbing"
     >
+      <div
+        className="animate-lanyard flex flex-col items-center"
+        style={{ transformOrigin: 'top center', willChange: 'transform' }}
+      >
       {/* Crimson woven lanyard strap */}
       <div className="w-11 h-24 bg-gradient-to-b from-[#5b0006] via-[#9e0b16] to-[#7c060e] border-x border-white/10 shadow-lg flex items-end justify-center pb-2">
         <span className="text-[9px] font-display tracking-[0.2em] text-white/65">NEXTURN</span>
@@ -170,6 +161,7 @@ export default function LanyardBadge() {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </motion.div>
   );

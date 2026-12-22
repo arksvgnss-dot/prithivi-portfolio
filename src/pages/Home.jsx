@@ -82,7 +82,7 @@ export default function Home({ onToast, preloaderDone = true }) {
   const processSteps = [
     {
       icon: Compass,
-      title: 'UI/UX & Flows',
+      title: 'UI/UX Design & Flows',
       desc: 'Translate product goals into intuitive Figma wireframes, user journeys, and clean design systems.'
     },
     {
@@ -574,7 +574,7 @@ export default function Home({ onToast, preloaderDone = true }) {
                   <Icon className="w-7 h-7" strokeWidth={1.6} />
                 </div>
 
-                <h3 className="mt-5 font-heading font-bold text-[13.5px] xl:text-[15px] tracking-[1.2px] xl:tracking-[1.6px] uppercase text-[#12090a] dark:text-white leading-snug">
+                <h3 className="mt-5 min-h-[2.6rem] font-heading font-bold text-[13.5px] xl:text-[15px] tracking-[1.2px] xl:tracking-[1.6px] uppercase text-[#12090a] dark:text-white leading-snug">
                   {step.title}
                 </h3>
 
