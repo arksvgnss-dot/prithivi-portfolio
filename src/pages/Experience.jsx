@@ -98,7 +98,7 @@ export default function Experience() {
   const certStackRef = useRef(null);
   const { scrollYProgress: certScrollProgress } = useScroll({
     target: certStackRef,
-    offset: ['start 18%', 'end 85%']
+    offset: ['start 18%', 'end 95%']
   });
   return (
     <PageShell className="space-y-16 w-full px-6 sm:px-10 lg:px-[7.8125vw] pt-28 pb-16">
@@ -398,7 +398,7 @@ export default function Experience() {
                         >
                           <div className="relative shrink-0 mt-1.5">
                             <div
-                              className={`w-4 h-4 rounded-full bg-white dark:bg-[#0a0404] border-2 flex items-center justify-center ${
+                              className={`w-4 h-4 rounded-full bg-white dark:bg-[#0A0404] border-2 flex items-center justify-center ${
                                 isPosCurrent ? 'border-[#e6192e]' : 'border-zinc-300 dark:border-zinc-700 group-hover:border-[#e6192e]/60'
                               }`}
                             >
@@ -546,7 +546,7 @@ export default function Experience() {
           </div>
         </Reveal>
 
-        <div ref={certStackRef} className="relative flex flex-col pb-4">
+        <div ref={certStackRef} className="relative flex flex-col pb-[200px]">
           {certificationsData.map((cert, i) => (
             <StackedCertCard
               key={cert.title}
@@ -723,7 +723,7 @@ export default function Experience() {
                           className="relative flex items-start gap-4 md:gap-5 group"
                         >
                           <div className="relative shrink-0 mt-1.5">
-                            <div className="w-4 h-4 rounded-full bg-white dark:bg-[#0a0404] border-2 border-zinc-300 dark:border-zinc-700 group-hover:border-[#e6192e]/60 flex items-center justify-center">
+                            <div className="w-4 h-4 rounded-full bg-white dark:bg-[#0A0404] border-2 border-zinc-300 dark:border-zinc-700 group-hover:border-[#e6192e]/60 flex items-center justify-center">
                               <span className="w-1.5 h-1.5 rounded-full bg-zinc-400 dark:bg-zinc-500 group-hover:bg-[#e6192e]" />
                             </div>
                           </div>

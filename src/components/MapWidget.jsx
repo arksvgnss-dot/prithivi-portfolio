@@ -43,7 +43,7 @@ export default function MapWidget({ item }) {
         {/* Crimson Location Marker */}
         <div className="absolute right-[28%] top-[48%] -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
           <div className="absolute w-11 h-11 rounded-full bg-[#e6192e]/30 animate-radar-ring" />
-          <div className="relative z-10 w-4 h-4 rounded-full bg-white dark:bg-[#0a0404] flex items-center justify-center border-2 border-[#e6192e]">
+          <div className="relative z-10 w-4 h-4 rounded-full bg-white dark:bg-[#0A0404] flex items-center justify-center border-2 border-[#e6192e]">
             <div className="w-1.5 h-1.5 rounded-full bg-[#e6192e] dark:bg-[#ffd454]" />
           </div>
         </div>

@@ -71,7 +71,7 @@ export default function ProjectCaseStudy() {
       className="min-h-screen pb-14"
     >
       {/* Fixed Minimal Case-Study Top Bar: Left = Back button, Right = Project Name */}
-      <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-[#0a0404]/85 border-b border-zinc-900/10 dark:border-white/[0.08] transition-colors">
+      <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-[#0A0404]/90 border-b border-zinc-900/10 dark:border-white/[0.08] transition-colors">
         <div className="w-full px-6 sm:px-10 lg:px-[7.8125vw] h-16 flex items-center justify-between gap-4">
           <button
             type="button"
@@ -93,23 +93,6 @@ export default function ProjectCaseStudy() {
 
       {/* Case Study Hero */}
       <section className="relative pt-28 pb-12 sm:pt-32 sm:pb-16 overflow-hidden">
-        {/* Ambient Studio Backdrop */}
-        <div
-          aria-hidden="true"
-          className="hidden dark:block absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              'radial-gradient(ellipse 75% 60% at 50% 20%, rgba(138, 12, 12, 0.34) 0%, rgba(10, 4, 4, 0) 75%)'
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="dark:hidden absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              'radial-gradient(ellipse 70% 55% at 50% 15%, rgba(217, 20, 40, 0.08) 0%, rgba(247, 246, 245, 0) 75%)'
-          }}
-        />
 
         <div className="relative z-10 w-full px-6 sm:px-10 lg:px-[7.8125vw]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">

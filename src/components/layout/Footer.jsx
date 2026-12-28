@@ -3,7 +3,7 @@ import { profile } from '../../data/resume';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-zinc-900/10 dark:border-white/[0.08] bg-white/75 dark:bg-[#0a0404]/90 backdrop-blur-md text-zinc-600 dark:text-white/65 transition-colors">
+    <footer className="border-t border-zinc-900/10 dark:border-white/[0.08] bg-white/75 dark:bg-[#0A0404] text-zinc-600 dark:text-white/65 transition-colors">
       <div className="w-full px-6 sm:px-10 lg:px-[7.8125vw] py-8">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1">

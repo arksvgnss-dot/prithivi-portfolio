@@ -36,7 +36,7 @@ export default function App() {
     <ThemeProvider>
       <MotionConfig reducedMotion="user">
         <Preloader onComplete={() => setPreloaderDone(true)} />
-        <div className="min-h-screen bg-[#f7f6f5] dark:bg-[#0a0404] bg-ambient text-[#110b0c] dark:text-white relative flex flex-col justify-between selection:bg-[#e6192e] selection:text-white transition-colors duration-300">
+        <div className="min-h-screen bg-[#f7f6f5] dark:bg-[#0A0404] text-[#110b0c] dark:text-white relative flex flex-col justify-between selection:bg-[#e6192e] selection:text-white transition-colors duration-300">
           <div className="relative z-10 flex flex-col min-h-screen justify-between">
             {!isProjectCaseStudy && <Navbar />}
 

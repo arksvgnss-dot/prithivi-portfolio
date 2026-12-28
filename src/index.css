@@ -17,7 +17,7 @@
   }
 
   .dark {
-    --bg-main: #0a0404;
+    --bg-main: #0A0404;
     --bg-surface: rgba(18, 10, 10, 0.78);
     --bg-surface-hover: rgba(28, 14, 15, 0.88);
     --border-subtle: rgba(255, 255, 255, 0.08);
@@ -159,19 +159,15 @@
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
 }
 
-/* Atmospheric Studio Canvas */
+/* Clean Solid Canvas (no radial gradient glows) */
 .bg-ambient {
   background-color: #f7f6f5;
-  background-image:
-    radial-gradient(ellipse 65% 38% at 50% 0%, rgba(217, 20, 40, 0.045) 0%, transparent 65%),
-    radial-gradient(circle at 85% 25%, rgba(17, 11, 12, 0.03) 0%, transparent 45%);
+  background-image: none;
 }
 
 .dark .bg-ambient {
-  background-color: #0a0404;
-  background-image:
-    radial-gradient(ellipse 60% 35% at 50% 0%, rgba(138, 12, 12, 0.28) 0%, transparent 70%),
-    radial-gradient(circle at 15% 65%, rgba(230, 25, 46, 0.06) 0%, transparent 45%);
+  background-color: #0A0404;
+  background-image: none;
 }
 
 /* Shimmer Conic-Border Button */
@@ -604,7 +600,7 @@
   filter: brightness(0) invert(1) opacity(1);
 }
 
-/* Fluid Figma Square Cards for Services & AI Sections */
+/* Fluid Figma Square Cards for Services & AI Sections (exact 300x265 proportions) */
 .figma-cards-grid {
   --card-u: clamp(0.66px, calc(100vw / 1920), 1px);
   display: grid;
@@ -629,57 +625,92 @@
 .figma-info-card {
   position: relative;
   border-radius: calc(16 * var(--card-u, 1px));
-  padding: clamp(20px, calc(32 * var(--card-u, 1px)), 34px) clamp(16px, calc(26 * var(--card-u, 1px)), 28px);
-  min-height: clamp(210px, calc(265 * var(--card-u, 1px)), 265px);
+  padding: clamp(24px, calc(38 * var(--card-u, 1px)), 40px) clamp(16px, calc(26 * var(--card-u, 1px)), 28px) clamp(22px, calc(34 * var(--card-u, 1px)), 36px);
+  min-height: clamp(185px, calc(265 * var(--card-u, 1px)), 265px);
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: flex-start;
-  gap: clamp(12px, calc(18 * var(--card-u, 1px)), 20px);
-  overflow: hidden;
+  gap: 0;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(18, 9, 10, 0.08);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.figma-info-card-icon {
-  position: relative;
-  overflow: hidden;
+.dark .figma-info-card {
+  background: #120909;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.figma-info-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(230, 25, 46, 0.55);
+  box-shadow: 0 18px 40px rgba(230, 25, 46, 0.14);
+}
+
+.dark .figma-info-card:hover {
+  background: #1a0b0c;
+}
+
+.figma-info-card-icon-wrap {
+  height: clamp(32px, calc(46 * var(--card-u, 1px)), 46px);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: clamp(14px, calc(22 * var(--card-u, 1px)), 22px);
   flex-shrink: 0;
-  height: clamp(34px, calc(50 * var(--card-u, 1px)), 50px);
-  width: clamp(34px, calc(50 * var(--card-u, 1px)), 50px);
 }
 
-.figma-info-card-icon-wide {
-  width: clamp(39px, calc(56 * var(--card-u, 1px)), 56px);
-}
-
-.figma-info-card-icon-ai {
-  height: clamp(30px, calc(44 * var(--card-u, 1px)), 46px);
-  width: clamp(34px, calc(50 * var(--card-u, 1px)), 54px);
+.figma-info-card-icon-img {
+  height: 100%;
+  width: auto;
+  max-width: clamp(44px, calc(62 * var(--card-u, 1px)), 62px);
+  object-fit: contain;
+  display: block;
 }
 
 .figma-info-card-title {
   font-family: 'Outfit', sans-serif;
   font-weight: 700;
-  font-size: clamp(10.5px, calc(15 * var(--card-u, 1px)), 16px);
-  letter-spacing: clamp(0.4px, calc(1.65 * var(--card-u, 1px)), 1.85px);
-  line-height: 1.25;
+  font-size: clamp(10.5px, calc(15 * var(--card-u, 1px)), 15.5px);
+  letter-spacing: clamp(0.45px, calc(1.7 * var(--card-u, 1px)), 1.85px);
+  line-height: 1.2;
   text-transform: uppercase;
   white-space: nowrap;
+  margin-bottom: clamp(10px, calc(16 * var(--card-u, 1px)), 16px);
 }
 
 .figma-info-card-desc {
   font-family: 'Outfit', sans-serif;
   font-weight: 400;
-  font-size: clamp(12px, calc(15 * var(--card-u, 1px)), 16px);
-  line-height: clamp(18px, calc(23.5 * var(--card-u, 1px)), 24px);
+  font-size: clamp(11px, calc(15.2 * var(--card-u, 1px)), 15.5px);
+  line-height: clamp(17px, calc(23.5 * var(--card-u, 1px)), 24px);
 }
 
 .figma-info-card-list {
   list-style-type: disc;
-  padding-left: clamp(16px, calc(22 * var(--card-u, 1px)), 24px);
+  padding-left: clamp(14px, calc(20 * var(--card-u, 1px)), 22px);
   font-family: 'Outfit', sans-serif;
   font-weight: 400;
-  font-size: clamp(12px, calc(15 * var(--card-u, 1px)), 16px);
-  line-height: clamp(20px, calc(27 * var(--card-u, 1px)), 30px);
+  font-size: clamp(10.5px, calc(15 * var(--card-u, 1px)), 15.5px);
+  line-height: clamp(18px, calc(28 * var(--card-u, 1px)), 29px);
+}
+
+.figma-info-card-list li {
+  white-space: nowrap;
+}
+
+.figma-ai-intro {
+  --card-u: clamp(0.66px, calc(100vw / 1920), 1px);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 400;
+  font-size: clamp(12.5px, calc(17.5 * var(--card-u)), 18px);
+  line-height: clamp(22px, calc(35 * var(--card-u)), 35px);
+  text-align: center;
+  text-wrap: balance;
 }
 
 @media (prefers-reduced-motion: reduce) {

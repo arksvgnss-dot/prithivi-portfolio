@@ -104,42 +104,52 @@ export default function Home({ onToast, preloaderDone = true }) {
     onToast?.({ message: `${label} copied to clipboard!` });
   };
 
-  // 5 Workflow Cards ("FROM IDEAS TO INTERFACE" - exact Figma sprites & copy)
+  // 5 Workflow Cards ("FROM IDEAS TO INTERFACE" - standalone crisp Figma icons & exact 3-line wrap)
   const processSteps = [
     {
       title: 'Understand',
-      desc: 'Discover business goals, user needs, and product vision to define the right design direction.',
-      iconSrc: '/assets/prithivi/services_sprite.png',
-      iconClass: 'figma-info-card-icon',
-      iconStyle: { height: '312.32%', left: '-20.47%', top: '-90.14%', width: '595.3%' }
+      descLines: [
+        'Discover business goals, user',
+        'needs, and product vision to',
+        'define the right design direction.'
+      ],
+      iconSrc: '/assets/prithivi/icons/understand.png'
     },
     {
       title: 'Research',
-      desc: 'Uncover user behaviours, pain points, and market insights to build meaningful experiences.',
-      iconSrc: '/assets/prithivi/services_sprite.png',
-      iconClass: 'figma-info-card-icon',
-      iconStyle: { height: '337.26%', left: '-150.54%', top: '-105.32%', width: '635.84%' }
+      descLines: [
+        'Uncover user behaviours, pain',
+        'points, and market insights to',
+        'build meaningful experiences.'
+      ],
+      iconSrc: '/assets/prithivi/icons/research.png'
     },
     {
       title: 'Wireframe',
-      desc: 'Map user flows and structure intuitive layouts through low-fidelity wireframes.',
-      iconSrc: '/assets/prithivi/wireframe_sprite.png',
-      iconClass: 'figma-info-card-icon figma-info-card-icon-wide',
-      iconStyle: { height: '346.48%', left: '-238.89%', top: '-110.94%', width: '579.74%' }
+      descLines: [
+        'Map user flows and structure',
+        'intuitive layouts through low-',
+        'fidelity wireframes.'
+      ],
+      iconSrc: '/assets/prithivi/icons/wireframe.png'
     },
     {
       title: 'UI Craft & Interaction',
-      desc: 'Transform ideas into engaging interfaces & interactive prototypes that bring experiences to life.',
-      iconSrc: '/assets/prithivi/services_sprite.png',
-      iconClass: 'figma-info-card-icon',
-      iconStyle: { height: '380.69%', left: '-404.44%', top: '-128.33%', width: '657.04%' }
+      descLines: [
+        'Transform ideas into engaging',
+        'interfaces & interactive prototypes',
+        'that bring experiences to life.'
+      ],
+      iconSrc: '/assets/prithivi/icons/ui_craft.png'
     },
     {
       title: 'Handoff & Support',
-      desc: 'Deliver developer-ready designs, clear specifications, and ongoing support for a seamless launch.',
-      iconSrc: '/assets/prithivi/services_sprite.png',
-      iconClass: 'figma-info-card-icon',
-      iconStyle: { height: '360.57%', left: '-472.33%', top: '-117.07%', width: '591.33%' }
+      descLines: [
+        'Deliver developer-ready designs,',
+        'clear specifications, and ongoing',
+        'support for a seamless launch.'
+      ],
+      iconSrc: '/assets/prithivi/icons/handoff.png'
     }
   ];
 
@@ -172,7 +182,7 @@ export default function Home({ onToast, preloaderDone = true }) {
     }
   ].filter(Boolean);
 
-  // 5 AI Capabilities Cards ("PRITHIVI INTELLIGENCE X ARTIFICIAL INTELLIGENCE" - exact Figma sprites)
+  // 5 AI Capabilities Cards ("PRITHIVI INTELLIGENCE X ARTIFICIAL INTELLIGENCE" - standalone crisp Figma icons)
   const aiPillars = [
     {
       title: 'UX Research',
@@ -181,9 +191,7 @@ export default function Home({ onToast, preloaderDone = true }) {
         'Identify user needs',
         'Explore competitor insights'
       ],
-      iconSrc: '/assets/prithivi/services_sprite.png',
-      iconClass: 'figma-info-card-icon figma-info-card-icon-ai',
-      iconStyle: { height: '454.48%', left: '-228.88%', top: '-161.32%', width: '878.81%' }
+      iconSrc: '/assets/prithivi/icons/ai_research.png'
     },
     {
       title: 'Insight Synthesis',
@@ -192,9 +200,7 @@ export default function Home({ onToast, preloaderDone = true }) {
         'Organise research findings',
         'Define problem statements'
       ],
-      iconSrc: '/assets/prithivi/ai_icons_sprite.png',
-      iconClass: 'figma-info-card-icon figma-info-card-icon-ai',
-      iconStyle: { height: '1058.3%', left: '-305.22%', top: '-436.38%', width: '1221.11%' }
+      iconSrc: '/assets/prithivi/icons/ai_synthesis.png'
     },
     {
       title: 'Ideation & Design',
@@ -203,9 +209,7 @@ export default function Home({ onToast, preloaderDone = true }) {
         'Generate alternative solutions',
         'Refine user flows'
       ],
-      iconSrc: '/assets/prithivi/ai_icons_sprite.png',
-      iconClass: 'figma-info-card-icon figma-info-card-icon-ai',
-      iconStyle: { height: '747.45%', left: '-527.06%', top: '-284.47%', width: '1163.64%' }
+      iconSrc: '/assets/prithivi/icons/ai_ideation.png'
     },
     {
       title: 'UX Writing',
@@ -214,9 +218,7 @@ export default function Home({ onToast, preloaderDone = true }) {
         'Improve microcopy clarity',
         'Structure design narratives'
       ],
-      iconSrc: '/assets/prithivi/ai_icons_sprite.png',
-      iconClass: 'figma-info-card-icon figma-info-card-icon-ai',
-      iconStyle: { height: '882.76%', left: '-807.86%', top: '-349.55%', width: '1248.78%' }
+      iconSrc: '/assets/prithivi/icons/ai_writing.png'
     },
     {
       title: 'Prototyping & Testing',
@@ -225,9 +227,7 @@ export default function Home({ onToast, preloaderDone = true }) {
         'Validate interaction patterns',
         'Iterate based on feedback'
       ],
-      iconSrc: '/assets/prithivi/ai_icons_sprite.png',
-      iconClass: 'figma-info-card-icon figma-info-card-icon-ai',
-      iconStyle: { height: '835.56%', left: '-1127.54%', top: '-329.65%', width: '1342.86%' }
+      iconSrc: '/assets/prithivi/icons/ai_prototype.png'
     }
   ];
 
@@ -307,7 +307,7 @@ export default function Home({ onToast, preloaderDone = true }) {
       <section
         id="hero"
         ref={heroStageRef}
-        className="dark hero-stage relative w-full min-h-[640px] lg:min-h-[600px] overflow-hidden bg-[#0a0404] text-white"
+        className="dark hero-stage relative w-full min-h-[640px] lg:min-h-[600px] overflow-hidden bg-[#0A0404] text-white"
       >
         {/* Dark Mode: Exact Reference Crimson Studio Background */}
         <img
@@ -451,7 +451,7 @@ export default function Home({ onToast, preloaderDone = true }) {
               transition={{ duration: 0.5, delay: 0.28, ease: EASE_OUT }}
               className="lg:hidden flex justify-center py-2"
             >
-              <div className="relative w-full max-w-[340px] h-[230px] rounded-2xl overflow-hidden border border-zinc-900/10 dark:border-white/15 shadow-lg bg-[radial-gradient(ellipse_70%_70%_at_50%_40%,#6d0407_0%,#0a0404_100%)] flex items-end justify-center">
+              <div className="relative w-full max-w-[340px] h-[230px] rounded-2xl overflow-hidden border border-zinc-900/10 dark:border-white/15 shadow-lg bg-[radial-gradient(ellipse_70%_70%_at_50%_40%,#6d0407_0%,#0A0404_100%)] flex items-end justify-center">
                 <img
                   src="/assets/prithivi/hero_portrait.png?v=3"
                   alt={profile.name}
@@ -616,16 +616,15 @@ export default function Home({ onToast, preloaderDone = true }) {
             <motion.div
               key={step.title}
               variants={staggerItem}
-              whileHover={{ y: -8, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } }}
-              className="figma-info-card bg-white/85 dark:bg-[rgba(18,10,10,0.78)] hover:bg-white dark:hover:bg-[rgba(26,11,12,0.92)] backdrop-blur-[16px] border border-zinc-900/10 dark:border-white/[0.08] hover:border-[rgba(230,25,46,0.6)] hover:shadow-[0_20px_44px_rgba(230,25,46,0.16)] transition-all duration-500"
+              className="figma-info-card"
             >
-              <div className={step.iconClass}>
+              <div className="figma-info-card-icon-wrap">
                 <img
                   src={step.iconSrc}
                   alt=""
                   aria-hidden="true"
-                  className="absolute max-w-none invert dark:invert-0 pointer-events-none select-none"
-                  style={step.iconStyle}
+                  className="figma-info-card-icon-img invert dark:invert-0 pointer-events-none select-none"
+                  draggable={false}
                 />
               </div>
 
@@ -634,7 +633,11 @@ export default function Home({ onToast, preloaderDone = true }) {
               </h3>
 
               <p className="figma-info-card-desc text-zinc-600 dark:text-white/65">
-                {step.desc}
+                {step.descLines.map((line, i) => (
+                  <span key={i} className="block whitespace-nowrap">
+                    {line}
+                  </span>
+                ))}
               </p>
             </motion.div>
           ))}
@@ -662,8 +665,9 @@ export default function Home({ onToast, preloaderDone = true }) {
             PRITHIVI INTELLIGENCE X <span className="text-[#d91428] dark:text-[#ff1e1e]">ARTIFICIAL INTELLIGENCE</span>
           </h2>
 
-          <p className="w-full max-w-none text-center font-heading text-sm sm:text-[16.5px] lg:text-[17.5px] leading-[28px] lg:leading-[33px] text-zinc-600 dark:text-[#aba9a9]">
-            AI integration accelerates UX research, synthesises insights, identifies user behaviour patterns, and explores design possibilities. From defining problem statements and refining information architecture to developing concepts and interaction patterns, AI streamlines my workflow and supports informed decision-making. This allows me to focus on human-centered design, usability, accessibility, and iterative problem-solving, ensuring every design decision aligns with user needs, research insights, and business objectives.
+          <p className="figma-ai-intro w-full text-zinc-600 dark:text-[#aba9a9] lowercase">
+            <span className="capitalize">AI</span> integration accelerates{' '}
+            <span className="text-zinc-500 dark:text-white/60">ux research</span>, synthesise insights, identify user behaviour patterns, and explore design possibilities. from defining problem statements and refining information architecture to developing concepts and interaction patterns, ai streamlines my workflow and supports informed decision-making. this allows me to focus on human-centered design, usability, accessibility, and iterative problem-solving, ensuring every design decision aligns with user needs, research insights, and business objectives.
           </p>
         </Reveal>
 
@@ -678,16 +682,15 @@ export default function Home({ onToast, preloaderDone = true }) {
             <motion.div
               key={pillar.title}
               variants={staggerItem}
-              whileHover={{ y: -8, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } }}
-              className="figma-info-card bg-white/85 dark:bg-[rgba(18,10,10,0.78)] hover:bg-white dark:hover:bg-[rgba(26,11,12,0.92)] backdrop-blur-[16px] border border-zinc-900/10 dark:border-white/[0.08] hover:border-[rgba(255,30,30,0.6)] hover:shadow-[0_20px_44px_rgba(230,25,46,0.16)] transition-all duration-500"
+              className="figma-info-card"
             >
-              <div className={pillar.iconClass}>
+              <div className="figma-info-card-icon-wrap">
                 <img
                   src={pillar.iconSrc}
                   alt=""
                   aria-hidden="true"
-                  className="absolute max-w-none invert dark:invert-0 pointer-events-none select-none"
-                  style={pillar.iconStyle}
+                  className="figma-info-card-icon-img invert dark:invert-0 pointer-events-none select-none"
+                  draggable={false}
                 />
               </div>
 

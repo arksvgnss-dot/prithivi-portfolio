@@ -225,7 +225,7 @@ export default function Contact({ onToast }) {
                       value={formState.name}
                       onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                       placeholder="Your name"
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-white/85 dark:bg-[#0a0404]/80 border border-zinc-900/12 dark:border-white/[0.1] text-xs text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#e6192e] transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-white/85 dark:bg-[#0A0404]/80 border border-zinc-900/12 dark:border-white/[0.1] text-xs text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#e6192e] transition-colors"
                     />
                   </div>
 
@@ -239,7 +239,7 @@ export default function Contact({ onToast }) {
                       value={formState.email}
                       onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                       placeholder="you@company.com"
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-white/85 dark:bg-[#0a0404]/80 border border-zinc-900/12 dark:border-white/[0.1] text-xs text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#e6192e] transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-white/85 dark:bg-[#0A0404]/80 border border-zinc-900/12 dark:border-white/[0.1] text-xs text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#e6192e] transition-colors"
                     />
                   </div>
                 </div>
@@ -253,7 +253,7 @@ export default function Contact({ onToast }) {
                     value={formState.subject}
                     onChange={(e) => setFormState({ ...formState, subject: e.target.value })}
                     placeholder="Project inquiry, role, or collaboration"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-white/85 dark:bg-[#0a0404]/80 border border-zinc-900/12 dark:border-white/[0.1] text-xs text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#e6192e] transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-white/85 dark:bg-[#0A0404]/80 border border-zinc-900/12 dark:border-white/[0.1] text-xs text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#e6192e] transition-colors"
                   />
                 </div>
 
@@ -267,7 +267,7 @@ export default function Contact({ onToast }) {
                     value={formState.message}
                     onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                     placeholder="Share details about your project or inquiry..."
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-white/85 dark:bg-[#0a0404]/80 border border-zinc-900/12 dark:border-white/[0.1] text-xs text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#e6192e] transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-white/85 dark:bg-[#0A0404]/80 border border-zinc-900/12 dark:border-white/[0.1] text-xs text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#e6192e] transition-colors"
                   />
                 </div>
 
