@@ -22,65 +22,84 @@ import { PageShell, Reveal, staggerContainer, staggerItem } from '../components/
 
 const SHOW_ACADEMIC_EXPERIENCE = false;
 
-function CertCard({ cert, index, total }) {
+function StackedCertCard({ cert, index, total, progress }) {
+  const step = 1 / Math.max(total, 1);
+  const start = index * step;
+  const targetScale = 1 - (total - 1 - index) * 0.03;
+  const scale = useTransform(progress, [start, 1], [1, targetScale]);
+  const isLast = index === total - 1;
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      whileHover={{ y: -3, transition: { duration: 0.25 } }}
-      className="p-5 sm:p-6 rounded-2xl border border-zinc-900/10 dark:border-white/[0.1] bg-white/95 dark:bg-[rgba(18,10,10,0.82)] backdrop-blur-xl shadow-[0_14px_34px_-16px_rgba(17,11,12,0.16)] dark:shadow-[0_16px_38px_-14px_rgba(0,0,0,0.75)] hover:border-zinc-900/20 dark:hover:border-white/25 transition-colors flex flex-col justify-between gap-4 h-full"
+    <div
+      className="sticky"
+      style={{
+        top: `${96 + index * 16}px`,
+        zIndex: index + 1,
+        marginBottom: isLast ? 0 : '32px'
+      }}
     >
-      <div className="flex items-start gap-4 min-w-0">
-        {cert.logo && (
-          <div className="w-12 h-12 rounded-xl bg-white p-2 border border-zinc-900/10 dark:border-white/15 shrink-0 flex items-center justify-center overflow-hidden shadow-xs">
-            <img
-              src={cert.logo}
-              alt={cert.issuer}
-              className="w-full h-full object-contain"
-            />
-          </div>
-        )}
+      <motion.div
+        style={{ scale, transformOrigin: 'top center', willChange: 'transform' }}
+        className="p-5 sm:p-6 min-h-[104px] rounded-2xl border border-zinc-900/12 dark:border-white/[0.14] bg-white dark:bg-[#160b0c] shadow-[0_20px_50px_-15px_rgba(17,11,12,0.18),inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_22px_54px_-12px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.14)] hover:border-[#e6192e]/65 transition-colors flex flex-col justify-center"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start sm:items-center gap-4 min-w-0">
+            {cert.logo && (
+              <div className="w-12 h-12 rounded-xl bg-white p-2 border border-zinc-900/10 dark:border-white/15 shrink-0 flex items-center justify-center overflow-hidden shadow-xs">
+                <img
+                  src={cert.logo}
+                  alt={cert.issuer}
+                  className="w-full h-full object-contain"
+                />
+              </div>
+            )}
 
-        <div className="min-w-0 space-y-1">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#b45309] dark:text-[#ffd454]">
-              {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-            </span>
-            <span className="text-zinc-300 dark:text-zinc-700">•</span>
-            <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-              {cert.issuer}
-            </span>
+            <div className="min-w-0 space-y-1">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#b45309] dark:text-[#ffd454]">
+                  {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+                </span>
+                <span className="text-zinc-300 dark:text-zinc-700">•</span>
+                <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                  {cert.issuer}
+                </span>
+              </div>
+
+              <h3 className="text-sm sm:text-base font-bold font-heading text-zinc-950 dark:text-white leading-snug">
+                {cert.title}
+              </h3>
+            </div>
           </div>
 
-          <h3 className="text-sm sm:text-base font-bold font-heading text-zinc-950 dark:text-white leading-snug">
-            {cert.title}
-          </h3>
+          <div className="flex items-center gap-3 shrink-0 self-start sm:self-center">
+            <span className="font-medium text-xs text-zinc-700 dark:text-zinc-300 px-2.5 py-1 rounded-md glass-chip">
+              {cert.year}
+            </span>
+
+            {cert.link && (
+              <a
+                href={cert.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#110b0c] dark:bg-[#e6192e] hover:bg-[#e6192e] dark:hover:bg-[#ff1e1e] text-white text-xs font-semibold transition-colors shadow-xs"
+              >
+                <span>Verify</span>
+                <ExternalLink className="w-3 h-3" strokeWidth={1.75} />
+              </a>
+            )}
+          </div>
         </div>
-      </div>
-
-      <div className="flex items-center justify-between gap-3 pt-2 border-t border-zinc-900/[0.06] dark:border-white/[0.06]">
-        <span className="font-medium text-xs text-zinc-700 dark:text-zinc-300 px-2.5 py-1 rounded-md glass-chip">
-          {cert.year}
-        </span>
-
-        {cert.link && (
-          <a
-            href={cert.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#110b0c] dark:bg-[#e6192e] hover:bg-[#e6192e] dark:hover:bg-[#ff1e1e] text-white text-xs font-semibold transition-colors shadow-xs"
-          >
-            <span>Verify</span>
-            <ExternalLink className="w-3 h-3" strokeWidth={1.75} />
-          </a>
-        )}
-      </div>
-    </motion.div>
+      </motion.div>
+    </div>
   );
 }
 
 export default function Experience() {
+  const certStackRef = useRef(null);
+  const { scrollYProgress: certScrollProgress } = useScroll({
+    target: certStackRef,
+    offset: ['start 18%', 'end 85%']
+  });
   return (
     <PageShell className="space-y-16 w-full px-6 sm:px-10 lg:px-[7.8125vw] pt-28 pb-16">
       {/* Top Editorial About Hero */}
@@ -522,18 +541,19 @@ export default function Experience() {
               </h2>
             </div>
             <span className="text-[11px] font-heading font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-              {certificationsData.length} Verified
+              Scroll to stack ({certificationsData.length})
             </span>
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+        <div ref={certStackRef} className="relative flex flex-col pb-4">
           {certificationsData.map((cert, i) => (
-            <CertCard
+            <StackedCertCard
               key={cert.title}
               cert={cert}
               index={i}
               total={certificationsData.length}
+              progress={certScrollProgress}
             />
           ))}
         </div>

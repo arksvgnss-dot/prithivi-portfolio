@@ -26,6 +26,8 @@ const SHOW_HOME_ACHIEVEMENTS = false;
 const HERO_NAME_FIRST = 'PRITHIVI';
 const HERO_NAME_LAST = 'KANNAH';
 const HERO_NAME_TOTAL = HERO_NAME_FIRST.length + HERO_NAME_LAST.length;
+const HERO_QUOTE_TEXT =
+  'I design distinctive visual identities that turn brands and startups into memorable experiences.';
 
 export default function Home({ onToast, preloaderDone = true }) {
   const navigate = useNavigate();
@@ -33,6 +35,7 @@ export default function Home({ onToast, preloaderDone = true }) {
   const [previewAchievement, setPreviewAchievement] = useState(null);
   const [copiedKey, setCopiedKey] = useState(null);
   const [typedChars, setTypedChars] = useState(0);
+  const [quoteChars, setQuoteChars] = useState(0);
   const heroStageRef = useRef(null);
   const [heroScale, setHeroScale] = useState(0.72);
 
@@ -52,6 +55,29 @@ export default function Home({ onToast, preloaderDone = true }) {
         });
       }, 55);
     }, 150);
+
+    return () => {
+      clearTimeout(startDelay);
+      if (intervalId) clearInterval(intervalId);
+    };
+  }, [preloaderDone]);
+
+  useEffect(() => {
+    if (!preloaderDone) return;
+    setQuoteChars(0);
+    let intervalId;
+    const startDelay = setTimeout(() => {
+      setQuoteChars(1);
+      intervalId = setInterval(() => {
+        setQuoteChars((prev) => {
+          if (prev >= HERO_QUOTE_TEXT.length) {
+            clearInterval(intervalId);
+            return prev;
+          }
+          return prev + 1;
+        });
+      }, 36);
+    }, 650);
 
     return () => {
       clearTimeout(startDelay);
@@ -496,11 +522,23 @@ export default function Home({ onToast, preloaderDone = true }) {
           >
             <span className="hero-quote-star text-[#e6192e] leading-none shrink-0">✦</span>
             <p
-              className={`hero-quote-txt font-heading ${
+              className={`hero-quote-txt relative font-heading ${
                 isDark ? 'text-white/75' : 'text-zinc-900 font-medium'
               }`}
             >
-              I design distinctive visual identities that turn brands and startups into memorable experiences.
+              {/* Invisible placeholder prevents box height shifting while typing */}
+              <span aria-hidden="true" className="invisible select-none">
+                {HERO_QUOTE_TEXT}
+              </span>
+              <span className="absolute inset-0">
+                {HERO_QUOTE_TEXT.slice(0, quoteChars)}
+                {quoteChars > 0 && quoteChars < HERO_QUOTE_TEXT.length && (
+                  <span
+                    aria-hidden="true"
+                    className="inline-block w-[2px] h-[0.95em] bg-[#e6192e] align-middle ml-0.5 rounded-full animate-pulse"
+                  />
+                )}
+              </span>
             </p>
           </motion.div>
 
