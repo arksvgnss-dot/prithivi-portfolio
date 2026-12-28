@@ -406,8 +406,8 @@
   .hero-left-zone {
     position: absolute;
     left: calc(150 * var(--u));
-    top: calc(261 * var(--hs));
-    width: calc(560 * var(--hs));
+    top: calc(256 * var(--hs));
+    width: calc(610 * var(--hs));
     margin-top: 0;
     display: flex;
     flex-direction: column;
@@ -431,35 +431,40 @@
   }
 
   .hero-role-txt {
-    font-size: calc(15 * var(--hs));
+    font-size: calc(14.5 * var(--hs));
     line-height: calc(25 * var(--hs));
-    letter-spacing: calc(1.95 * var(--hs));
+    letter-spacing: calc(1.7 * var(--hs));
     margin-top: 0;
+    white-space: nowrap;
   }
 
   .hero-summary-txt {
     font-size: calc(15 * var(--hs));
     line-height: calc(24 * var(--hs));
-    max-width: calc(547 * var(--hs));
+    max-width: 100%;
   }
 
   .hero-actions-zone {
     padding-top: calc(10 * var(--hs));
-    gap: calc(14 * var(--hs));
-    flex-wrap: nowrap;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(12 * var(--hs));
   }
 
   .hero-cta-pill {
-    height: calc(40 * var(--hs));
-    padding: 0 calc(22 * var(--hs));
+    width: 100%;
+    height: calc(42 * var(--hs));
+    padding: 0 calc(16 * var(--hs));
     font-size: calc(11 * var(--hs));
-    letter-spacing: calc(1.54 * var(--hs));
+    letter-spacing: calc(1.4 * var(--hs));
     border-radius: calc(8 * var(--hs));
   }
 
   .hero-location-pill {
-    height: calc(40 * var(--hs));
-    padding: 0 calc(16 * var(--hs));
+    width: 100%;
+    height: calc(42 * var(--hs));
+    padding: 0 calc(14 * var(--hs));
     font-size: calc(11 * var(--hs));
     letter-spacing: calc(1 * var(--hs));
     border-radius: calc(8 * var(--hs));
@@ -467,8 +472,8 @@
   }
 
   .hero-location-icon {
-    width: calc(14 * var(--hs));
-    height: calc(14 * var(--hs));
+    width: calc(15 * var(--hs));
+    height: calc(15 * var(--hs));
   }
 
   .hero-badge-zone {
@@ -494,12 +499,12 @@
 
   .hero-quote-zone {
     position: absolute;
-    left: calc(50% + 228 * var(--hs));
+    left: calc(50% + 195 * var(--hs));
     right: auto;
-    top: calc(634.08 * var(--hs));
-    width: calc(280 * var(--hs));
-    min-height: calc(101 * var(--hs));
-    padding: calc(16 * var(--hs)) calc(18 * var(--hs));
+    top: calc(612 * var(--hs));
+    width: calc(385 * var(--hs));
+    min-height: 0;
+    padding: calc(16 * var(--hs)) calc(20 * var(--hs));
     border-radius: calc(12 * var(--hs));
     margin-top: 0;
     z-index: 30;
@@ -511,15 +516,15 @@
   }
 
   .hero-quote-txt {
-    font-size: calc(14 * var(--hs));
-    line-height: calc(22 * var(--hs));
-    letter-spacing: calc(0.14 * var(--hs));
+    font-size: calc(13 * var(--hs));
+    line-height: calc(21 * var(--hs));
+    letter-spacing: calc(0.1 * var(--hs));
   }
 
   .hero-stats-zone {
     position: absolute;
     right: calc(150 * var(--u));
-    top: calc(671.08 * var(--hs));
+    top: calc(738 * var(--hs));
     bottom: auto;
     width: calc(253 * var(--hs));
     margin-top: 0;
@@ -624,9 +629,9 @@
 
 .figma-info-card {
   position: relative;
-  border-radius: calc(16 * var(--card-u, 1px));
-  padding: clamp(24px, calc(38 * var(--card-u, 1px)), 40px) clamp(16px, calc(26 * var(--card-u, 1px)), 28px) clamp(22px, calc(34 * var(--card-u, 1px)), 36px);
-  min-height: clamp(185px, calc(265 * var(--card-u, 1px)), 265px);
+  border-radius: calc(14 * var(--card-u, 1px));
+  padding: clamp(18px, calc(26 * var(--card-u, 1px)), 28px) clamp(14px, calc(22 * var(--card-u, 1px)), 24px) clamp(16px, calc(24 * var(--card-u, 1px)), 26px);
+  min-height: clamp(150px, calc(210 * var(--card-u, 1px)), 215px);
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -656,18 +661,18 @@
 }
 
 .figma-info-card-icon-wrap {
-  height: clamp(32px, calc(46 * var(--card-u, 1px)), 46px);
+  height: clamp(22px, calc(30 * var(--card-u, 1px)), 32px);
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  margin-bottom: clamp(14px, calc(22 * var(--card-u, 1px)), 22px);
+  margin-bottom: clamp(10px, calc(14 * var(--card-u, 1px)), 14px);
   flex-shrink: 0;
 }
 
 .figma-info-card-icon-img {
   height: 100%;
   width: auto;
-  max-width: clamp(44px, calc(62 * var(--card-u, 1px)), 62px);
+  max-width: clamp(28px, calc(38 * var(--card-u, 1px)), 40px);
   object-fit: contain;
   display: block;
 }
@@ -675,28 +680,28 @@
 .figma-info-card-title {
   font-family: 'Outfit', sans-serif;
   font-weight: 700;
-  font-size: clamp(10.5px, calc(15 * var(--card-u, 1px)), 15.5px);
-  letter-spacing: clamp(0.45px, calc(1.7 * var(--card-u, 1px)), 1.85px);
+  font-size: clamp(10px, calc(13.5 * var(--card-u, 1px)), 14px);
+  letter-spacing: clamp(0.4px, calc(1.4 * var(--card-u, 1px)), 1.6px);
   line-height: 1.2;
   text-transform: uppercase;
   white-space: nowrap;
-  margin-bottom: clamp(10px, calc(16 * var(--card-u, 1px)), 16px);
+  margin-bottom: clamp(8px, calc(12 * var(--card-u, 1px)), 12px);
 }
 
 .figma-info-card-desc {
   font-family: 'Outfit', sans-serif;
   font-weight: 400;
-  font-size: clamp(11px, calc(15.2 * var(--card-u, 1px)), 15.5px);
-  line-height: clamp(17px, calc(23.5 * var(--card-u, 1px)), 24px);
+  font-size: clamp(10.5px, calc(13.5 * var(--card-u, 1px)), 14px);
+  line-height: clamp(16px, calc(21 * var(--card-u, 1px)), 22px);
 }
 
 .figma-info-card-list {
   list-style-type: disc;
-  padding-left: clamp(14px, calc(20 * var(--card-u, 1px)), 22px);
+  padding-left: clamp(13px, calc(18 * var(--card-u, 1px)), 20px);
   font-family: 'Outfit', sans-serif;
   font-weight: 400;
-  font-size: clamp(10.5px, calc(15 * var(--card-u, 1px)), 15.5px);
-  line-height: clamp(18px, calc(28 * var(--card-u, 1px)), 29px);
+  font-size: clamp(10px, calc(13.5 * var(--card-u, 1px)), 14px);
+  line-height: clamp(17px, calc(24 * var(--card-u, 1px)), 25px);
 }
 
 .figma-info-card-list li {
@@ -705,12 +710,19 @@
 
 .figma-ai-intro {
   --card-u: clamp(0.66px, calc(100vw / 1920), 1px);
+  width: 100%;
   font-family: 'Outfit', sans-serif;
   font-weight: 400;
-  font-size: clamp(12.5px, calc(17.5 * var(--card-u)), 18px);
-  line-height: clamp(22px, calc(35 * var(--card-u)), 35px);
-  text-align: center;
-  text-wrap: balance;
+  font-size: clamp(13px, calc(18.5 * var(--card-u)), 19px);
+  line-height: clamp(24px, calc(35 * var(--card-u)), 36px);
+  text-align: justify;
+  text-align-last: center;
+}
+
+@media (max-width: 767px) {
+  .figma-ai-intro {
+    text-align: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

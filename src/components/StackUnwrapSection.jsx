@@ -151,16 +151,16 @@ export default function StackUnwrapSection() {
   };
 
   const originX = 450;
-  const originY = 335;
+  const originY = 459;
 
   return (
     <section
       id="stack"
       aria-label="My stack"
-      className="w-full px-6 sm:px-10 lg:px-[7.8125vw] py-10 sm:py-12 lg:py-[60px]"
+      className="w-full px-6 sm:px-10 lg:px-[7.8125vw] py-7 sm:py-8 lg:py-[36px]"
     >
       <Reveal>
-        <h2 className="text-center font-display text-[44px] sm:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white mb-16 sm:mb-[72px] lg:mb-[84px]">
+        <h2 className="text-center font-display text-[44px] sm:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white mb-12 sm:mb-14 lg:mb-[64px]">
           EVERYTHING I KNOW,{' '}
           <span className="text-[#d91428] dark:text-[#ff1e1e]">UNWRAPPED.</span>
         </h2>
@@ -170,7 +170,7 @@ export default function StackUnwrapSection() {
       <div className="hidden md:block relative max-w-[920px] mx-auto">
         <motion.div
           initial={false}
-          animate={{ height: unwrapped ? 460 : 220 }}
+          animate={{ height: unwrapped ? 560 : 220 }}
           transition={{ type: 'spring', stiffness: 200, damping: 24 }}
           className="relative w-full select-none overflow-visible"
         >
@@ -182,7 +182,7 @@ export default function StackUnwrapSection() {
               scale: unwrapped ? 1.05 : 0.7
             }}
             transition={{ duration: 0.65, ease: EASE_OUT }}
-            className="pointer-events-none absolute left-1/2 top-[62%] -translate-x-1/2 -translate-y-1/2 w-[56%] h-[68%] rounded-full blur-3xl"
+            className="pointer-events-none absolute left-1/2 top-[78%] -translate-x-1/2 -translate-y-1/2 w-[56%] h-[56%] rounded-full blur-3xl"
             style={{
               background:
                 'radial-gradient(circle, rgba(255,212,84,0.34) 0%, rgba(230,25,46,0.24) 45%, rgba(230,25,46,0) 76%)'
@@ -218,7 +218,7 @@ export default function StackUnwrapSection() {
 
           {/* Connecting Curved Strings SVG */}
           <svg
-            viewBox="0 0 900 460"
+            viewBox="0 0 900 560"
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 w-full h-full z-10"
           >
@@ -270,7 +270,7 @@ export default function StackUnwrapSection() {
                   aria-label={`${tool.name}: ${tool.note}`}
                   style={{
                     left: `${(tool.x / 900) * 100}%`,
-                    top: `${(tool.y / 460) * 100}%`,
+                    top: `${(tool.y / 560) * 100}%`,
                     pointerEvents: unwrapped ? 'auto' : 'none'
                   }}
                   initial={false}
@@ -329,7 +329,7 @@ export default function StackUnwrapSection() {
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             animate={{
-              top: unwrapped ? '67%' : '46%'
+              top: unwrapped ? '82%' : '50%'
             }}
             transition={{ type: 'spring', stiffness: 220, damping: 22 }}
             className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-[190px] h-[190px] lg:w-[215px] lg:h-[215px] cursor-pointer focus:outline-none group"
@@ -397,7 +397,7 @@ export default function StackUnwrapSection() {
               <motion.g
                 animate={
                   unwrapped
-                    ? { y: -56, x: -16, rotate: -14, opacity: 0.92 }
+                    ? { y: -26, x: -12, rotate: -12, opacity: 0.95 }
                     : { y: 0, x: 0, rotate: 0, opacity: 1 }
                 }
                 transition={{ type: 'spring', stiffness: 220, damping: 18 }}

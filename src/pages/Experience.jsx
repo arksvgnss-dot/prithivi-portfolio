@@ -106,9 +106,6 @@ export default function Experience() {
       <Reveal>
         <section className="space-y-8">
           <div className="space-y-2.5">
-            <div className="text-[11px] font-semibold uppercase tracking-widest text-[#b45309] dark:text-[#ffd454]">
-              About Me
-            </div>
             <h1 className="font-display text-4xl sm:text-6xl tracking-[2px] leading-[0.98] text-[#12090a] dark:text-white uppercase">
               DESIGNING DIGITAL EXPERIENCES
               <br />
@@ -179,7 +176,9 @@ export default function Experience() {
                   {profile.name}
                 </h2>
                 <p className="text-sm sm:text-[15px] leading-relaxed text-zinc-600 dark:text-[#b8b8b8]">
-                  UI/UX Designer • Product Designer • AI Prompt Engineer
+                  UI/UX Designer • Product Designer
+                  <br />
+                  AI Prompt Engineer
                 </p>
               </div>
             </div>
@@ -199,9 +198,14 @@ export default function Experience() {
                 By integrating AI across research synthesis, UX writing, and concept exploration, I spend more time solving real user problems and refining interaction details.
               </p>
 
-              {/* Handwritten Crimson Script Signature */}
-              <div className="pt-2 font-script text-3xl sm:text-4xl text-[#d91428] dark:text-[#ff1e1e] select-none -rotate-2 inline-block">
-                Prithivi
+              {/* Handwritten Crimson Signature extracted from ID Card */}
+              <div className="pt-2">
+                <img
+                  src="/assets/prithivi/signature.png"
+                  alt="Prithivi Kannah signature"
+                  className="h-14 sm:h-16 w-auto object-contain select-none"
+                  draggable={false}
+                />
               </div>
             </div>
           </div>

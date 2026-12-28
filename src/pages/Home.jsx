@@ -5,7 +5,7 @@ import {
   Compass, LayoutGrid, Server, Zap, Rocket,
   Cpu, FileSearch, Layers, Wand2,
   X, ExternalLink, Copy, Check, Building2, Calendar,
-  ArrowRight, FileDown
+  ArrowRight, FileDown, MapPin
 } from 'lucide-react';
 import {
   profile,
@@ -489,12 +489,8 @@ export default function Home({ onToast, preloaderDone = true }) {
                 <FileDown className="w-3.5 h-3.5" strokeWidth={2} />
               </motion.a>
 
-              <div className="hero-location-pill h-[38px] px-3.5 inline-flex items-center gap-2 rounded-[8px] bg-white/85 dark:bg-[rgba(18,10,10,0.78)] border border-zinc-900/10 dark:border-white/[0.08] backdrop-blur-[10px] text-zinc-900 dark:text-white font-heading font-bold text-[10.5px] tracking-[1px] uppercase whitespace-nowrap shrink-0">
-                <img
-                  src="/assets/figma/contact_location.svg"
-                  alt=""
-                  className="hero-location-icon w-3.5 h-3.5 invert dark:invert-0 opacity-85"
-                />
+              <div className="hero-location-pill h-[38px] px-3.5 inline-flex items-center justify-center gap-2 rounded-[8px] bg-white/85 dark:bg-[rgba(18,10,10,0.78)] border border-zinc-900/10 dark:border-white/[0.08] backdrop-blur-[10px] text-zinc-900 dark:text-white font-heading font-bold text-[10.5px] tracking-[1px] uppercase whitespace-nowrap shrink-0">
+                <MapPin className="hero-location-icon w-3.5 h-3.5 text-[#e6192e] shrink-0" strokeWidth={2.2} />
                 <span>Chennai, INDIA</span>
               </div>
             </motion.div>
@@ -598,9 +594,9 @@ export default function Home({ onToast, preloaderDone = true }) {
       {/* ================================================================== */}
       {/* 2. FROM IDEAS TO INTERFACE                                         */}
       {/* ================================================================== */}
-      <section className="w-full px-6 sm:px-10 lg:px-[7.8125vw] pt-20 sm:pt-[96px] lg:pt-[120px] pb-10 sm:pb-12 lg:pb-[60px]">
+      <section className="w-full px-6 sm:px-10 lg:px-[7.8125vw] pt-14 sm:pt-16 lg:pt-[72px] pb-7 sm:pb-8 lg:pb-[36px]">
         <Reveal>
-          <h2 className="text-center font-display text-[44px] sm:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white mb-20 sm:mb-[96px] lg:mb-[120px]">
+          <h2 className="text-center font-display text-[44px] sm:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white mb-14 sm:mb-16 lg:mb-[72px]">
             FROM IDEAS <span className="text-[#d91428] dark:text-[#e60000]">TO INTERFACE</span>
           </h2>
         </Reveal>
@@ -659,9 +655,9 @@ export default function Home({ onToast, preloaderDone = true }) {
       {/* ================================================================== */}
       {/* 4. PRITHIVI INTELLIGENCE X ARTIFICIAL INTELLIGENCE                 */}
       {/* ================================================================== */}
-      <section id="ai-works" className="w-full px-6 sm:px-10 lg:px-[7.8125vw] py-10 sm:py-12 lg:py-[60px]">
+      <section id="ai-works" className="w-full px-6 sm:px-10 lg:px-[7.8125vw] py-7 sm:py-8 lg:py-[36px]">
         <Reveal>
-          <h2 className="w-full text-center font-display text-[36px] sm:text-[52px] xl:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white mb-8 lg:mb-[36px]">
+          <h2 className="w-full text-center font-display text-[36px] sm:text-[52px] xl:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white mb-14 sm:mb-16 lg:mb-[50px]">
             PRITHIVI INTELLIGENCE X <span className="text-[#d91428] dark:text-[#ff1e1e]">ARTIFICIAL INTELLIGENCE</span>
           </h2>
 
@@ -676,7 +672,7 @@ export default function Home({ onToast, preloaderDone = true }) {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
-          className="figma-cards-grid mt-14 sm:mt-16 lg:mt-[72px]"
+          className="figma-cards-grid mt-10 sm:mt-12 lg:mt-[48px]"
         >
           {aiPillars.map((pillar) => (
             <motion.div
@@ -794,9 +790,9 @@ export default function Home({ onToast, preloaderDone = true }) {
       {/* ================================================================== */}
       {/* 6. LIFE BEYOND WORK                                                */}
       {/* ================================================================== */}
-      <section id="beyond-work" className="w-full px-6 sm:px-10 lg:px-[7.8125vw] py-10 sm:py-12 lg:py-[60px]">
+      <section id="beyond-work" className="w-full px-6 sm:px-10 lg:px-[7.8125vw] py-7 sm:py-8 lg:py-[36px]">
         <Reveal>
-          <h2 className="text-center font-display text-[44px] sm:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white mb-20 sm:mb-[96px] lg:mb-[120px]">
+          <h2 className="text-center font-display text-[44px] sm:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white mb-14 sm:mb-16 lg:mb-[72px]">
             LIFE <span className="text-[#d91428] dark:text-[#ff1e1e]">BEYOND WORK</span>
           </h2>
         </Reveal>
@@ -807,7 +803,7 @@ export default function Home({ onToast, preloaderDone = true }) {
       {/* ================================================================== */}
       {/* 7. CONTACT CTA CARD                                                */}
       {/* ================================================================== */}
-      <section id="contact" className="w-full px-6 sm:px-10 lg:px-[7.8125vw] pt-10 sm:pt-12 lg:pt-[60px] pb-20 sm:pb-[96px] lg:pb-[120px]">
+      <section id="contact" className="w-full px-6 sm:px-10 lg:px-[7.8125vw] pt-7 sm:pt-8 lg:pt-[36px] pb-14 sm:pb-16 lg:pb-[72px]">
         <Reveal>
           <div className="glass-panel rounded-[21px] px-6 sm:px-12 lg:px-14 py-12 lg:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">

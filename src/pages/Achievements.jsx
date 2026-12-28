@@ -131,7 +131,7 @@ export default function Achievements() {
                 <h2 className="font-heading font-bold text-[clamp(11px,calc(16.6*var(--card-u)),16.6px)] tracking-[clamp(0.4px,calc(1.33*var(--card-u)),1.33px)] uppercase text-zinc-950 dark:text-white leading-snug whitespace-nowrap">
                   {item.displayTitle}
                 </h2>
-                <div className="flex items-center gap-1.5 font-heading text-[clamp(11px,calc(16*var(--card-u)),16px)] text-zinc-500 dark:text-[#a7a7a7] whitespace-nowrap">
+                <div className="flex items-center gap-1.5 font-heading text-[clamp(11px,calc(16*var(--card-u)),16px)] text-zinc-500 dark:text-[#a7a7a7] group-hover:text-[#d97706] dark:group-hover:text-[#ffd454] transition-colors duration-300 whitespace-nowrap">
                   <span className="font-semibold">{item.displayIssuer}</span>
                   <span className="font-bold shrink-0">{item.year}</span>
                 </div>
@@ -160,15 +160,30 @@ export default function Achievements() {
               className="relative w-full max-w-3xl max-h-[90vh] glass-panel rounded-2xl overflow-hidden shadow-2xl flex flex-col text-zinc-900 dark:text-zinc-100"
               onClick={(e) => e.stopPropagation()}
             >
-              <button
-                onClick={() => setPreviewImage(null)}
-                className="absolute top-4 right-4 z-20 p-2 rounded-lg glass-chip bg-white/85 dark:bg-black/75 hover:bg-[#e6192e] hover:border-[#e6192e] text-zinc-700 dark:text-zinc-300 hover:text-white transition-colors cursor-pointer"
-                aria-label="Close preview"
-              >
-                <X className="w-4 h-4" strokeWidth={1.75} />
-              </button>
+              {/* Dedicated Modal Top Bar (Close button never overlaps content) */}
+              <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-zinc-900/10 dark:border-white/[0.08] shrink-0">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#d91428] dark:text-[#ffd454] min-w-0">
+                  <span>{previewImage.badge}</span>
+                  <span className="text-zinc-400">·</span>
+                  <span className="text-zinc-500 dark:text-zinc-400 truncate">
+                    {previewImage.issuer || previewImage.organization}
+                  </span>
+                  <span className="text-zinc-400">·</span>
+                  <span className="text-zinc-500 dark:text-zinc-400 shrink-0">
+                    {previewImage.date || previewImage.year}
+                  </span>
+                </div>
 
-              <div className="modal-scroll overflow-y-auto flex-1 p-6 md:p-8 space-y-5">
+                <button
+                  onClick={() => setPreviewImage(null)}
+                  className="p-2 rounded-lg glass-chip bg-white/85 dark:bg-white/[0.06] hover:bg-[#e6192e] hover:border-[#e6192e] text-zinc-700 dark:text-zinc-300 hover:text-white transition-colors cursor-pointer shrink-0"
+                  aria-label="Close preview"
+                >
+                  <X className="w-4 h-4" strokeWidth={1.75} />
+                </button>
+              </div>
+
+              <div className="modal-scroll overflow-y-auto flex-1 p-6 md:p-7 space-y-5">
                 {previewImage.image && (
                   <div className="relative w-full max-h-[380px] rounded-xl overflow-hidden bg-zinc-950 border border-zinc-900/10 dark:border-white/[0.08] flex items-center justify-center">
                     <img
@@ -179,22 +194,9 @@ export default function Achievements() {
                   </div>
                 )}
 
-                <div className="space-y-2">
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#d91428] dark:text-[#ffd454]">
-                    <span>{previewImage.badge}</span>
-                    <span className="text-zinc-400">·</span>
-                    <span className="text-zinc-500 dark:text-zinc-400">
-                      {previewImage.issuer || previewImage.organization}
-                    </span>
-                    <span className="text-zinc-400">·</span>
-                    <span className="text-zinc-500 dark:text-zinc-400">
-                      {previewImage.date || previewImage.year}
-                    </span>
-                  </div>
-                  <h3 className="text-2xl font-bold font-heading text-zinc-950 dark:text-white">
-                    {previewImage.title}
-                  </h3>
-                </div>
+                <h3 className="text-2xl font-bold font-heading text-zinc-950 dark:text-white">
+                  {previewImage.title}
+                </h3>
 
                 <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
                   {previewImage.description}
