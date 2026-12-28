@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const CRITICAL_ASSETS = [
-  '/assets/prithivi/hero_portrait.png?v=2',
+  '/assets/prithivi/hero_portrait.png?v=3',
   '/assets/prithivi/id_badge.png',
   '/assets/prithivi/avatar.png',
   '/assets/prithivi/waving_hand.png'

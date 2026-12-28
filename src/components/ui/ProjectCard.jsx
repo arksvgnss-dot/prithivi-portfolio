@@ -11,7 +11,7 @@ export default function ProjectCard({ project, onSelect }) {
     <motion.div
       whileHover={{ y: -3 }}
       transition={{ duration: 0.25, ease: EASE_OUT }}
-      className="group relative h-full flex flex-col justify-between rounded-2xl overflow-hidden glass-surface"
+      className="group relative h-full flex flex-col justify-between rounded-2xl overflow-hidden border-0 bg-white/90 dark:bg-[rgba(18,10,10,0.78)] backdrop-blur-[18px] shadow-[0_16px_40px_-18px_rgba(18,9,10,0.16)] dark:shadow-[0_18px_42px_-18px_rgba(0,0,0,0.78)] hover:shadow-[0_24px_54px_-16px_rgba(0,0,0,0.28)] dark:hover:shadow-[0_26px_60px_-16px_rgba(0,0,0,0.88)] transition-shadow duration-300"
     >
       {/* Top Banner */}
       {project.image ? (

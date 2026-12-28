@@ -47,7 +47,7 @@ export default function HeroPortrait() {
 
         {/* Portrait Cutout */}
         <img
-          src="/assets/prithivi/hero_portrait.png?v=2"
+          src="/assets/prithivi/hero_portrait.png?v=3"
           alt={profile.name}
           className="relative z-10 w-[94%] sm:w-[92%] h-auto max-h-[88%] object-contain object-bottom translate-y-1 drop-shadow-[0_18px_36px_rgba(15,23,42,0.2)] dark:drop-shadow-[0_18px_36px_rgba(0,0,0,0.85)]"
           loading="eager"

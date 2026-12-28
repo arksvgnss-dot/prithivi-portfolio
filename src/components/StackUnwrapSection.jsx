@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, PackageOpen, RotateCcw } from 'lucide-react';
 import { Reveal, EASE_OUT } from './Motion';
 
 const STACK_TOOLS = [
@@ -158,35 +157,23 @@ export default function StackUnwrapSection() {
     <section
       id="stack"
       aria-label="My stack"
-      className="max-w-[1620px] mx-auto px-6 sm:px-10 lg:px-[7.8125vw] py-14 sm:py-16 lg:py-20"
+      className="w-full px-6 sm:px-10 lg:px-[7.8125vw] py-10 sm:py-12 lg:py-[60px]"
     >
       <Reveal>
-        <div className="text-center max-w-2xl mx-auto">
-          <p className="inline-flex items-center gap-2 font-heading font-bold text-[11px] uppercase tracking-[2.4px] text-[#b45309] dark:text-[#ffd454]">
-            <Sparkles className="w-3.5 h-3.5 text-[#d91428] dark:text-[#e6192e]" />
-            <span>My Stack</span>
-          </p>
-
-          <h2 className="mt-3 font-display text-[42px] sm:text-[58px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white">
-            EVERYTHING I KNOW,{' '}
-            <span className="relative inline-block text-[#d91428] dark:text-[#ff1e1e]">
-              UNWRAPPED.
-              <span
-                aria-hidden="true"
-                className="absolute -bottom-1 left-0 right-0 h-[5px] rounded-full bg-[#ffd454]/70 dark:bg-[#ffd454]/45 -z-10"
-              />
-            </span>
-          </h2>
-
-          <p className="mt-4 font-heading text-sm sm:text-[16px] leading-[26px] text-zinc-600 dark:text-[#aba9a9]">
-            {STACK_TOOLS.length} tools and workflows I design with daily — from UX research to developer handoff.
-          </p>
-        </div>
+        <h2 className="text-center font-display text-[44px] sm:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white mb-16 sm:mb-[72px] lg:mb-[84px]">
+          EVERYTHING I KNOW,{' '}
+          <span className="text-[#d91428] dark:text-[#ff1e1e]">UNWRAPPED.</span>
+        </h2>
       </Reveal>
 
       {/* Interactive Desktop Gift Stage (>= 768px) */}
-      <div className="hidden md:block mt-8 relative max-w-[920px] mx-auto">
-        <div className="relative w-full aspect-[900/460] select-none">
+      <div className="hidden md:block relative max-w-[920px] mx-auto">
+        <motion.div
+          initial={false}
+          animate={{ height: unwrapped ? 460 : 220 }}
+          transition={{ type: 'spring', stiffness: 200, damping: 24 }}
+          className="relative w-full select-none overflow-visible"
+        >
           {/* Warm Crimson/Gold Radial Glow + Beam behind box */}
           <motion.div
             aria-hidden="true"
@@ -341,9 +328,11 @@ export default function StackUnwrapSection() {
             aria-label={unwrapped ? 'Wrap stack box back' : 'Click to unwrap my tech stack'}
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
-            animate={{ y: unwrapped ? 18 : 0 }}
-            transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-            className="absolute left-1/2 top-[67%] -translate-x-1/2 -translate-y-1/2 z-30 w-[190px] h-[190px] lg:w-[215px] lg:h-[215px] cursor-pointer focus:outline-none group"
+            animate={{
+              top: unwrapped ? '67%' : '46%'
+            }}
+            transition={{ type: 'spring', stiffness: 220, damping: 22 }}
+            className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-[190px] h-[190px] lg:w-[215px] lg:h-[215px] cursor-pointer focus:outline-none group"
           >
             <svg viewBox="0 0 300 300" className="w-full h-full overflow-visible" aria-hidden="true">
               <defs>
@@ -446,104 +435,108 @@ export default function StackUnwrapSection() {
               </motion.g>
             </svg>
           </motion.button>
-        </div>
+        </motion.div>
 
-        {/* Bottom Caption / Active Tooltip & Tap Button */}
-        <div className="mt-4 flex flex-col items-center gap-4">
-          <div className="min-h-[68px] flex items-center justify-center w-full max-w-md">
-            <AnimatePresence mode="wait">
-              {unwrapped && activeTool ? (
-                <motion.div
-                  key={activeTool.id}
-                  initial={{ opacity: 0, y: 6, scale: 0.97 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 4, scale: 0.97 }}
-                  transition={{ duration: 0.18 }}
-                  className="glass-panel rounded-2xl px-4 py-3 flex items-center gap-3.5 w-full shadow-lg border-[#e6192e]/30"
-                  role="status"
-                >
-                  <span
-                    className="w-9 h-9 rounded-xl p-1.5 flex items-center justify-center shrink-0 border border-white/20"
-                    style={{ background: activeTool.bg }}
-                  >
-                    <img
-                      src={activeTool.iconSrc}
-                      alt={activeTool.name}
-                      className="w-full h-full object-contain"
-                      draggable={false}
-                    />
-                  </span>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="font-heading font-bold text-sm text-zinc-950 dark:text-white">
-                        {activeTool.name}
+        {/* Active Tool Tooltip (shown only when unwrapped) */}
+        <AnimatePresence>
+          {unwrapped && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="mt-4 flex flex-col items-center overflow-hidden"
+            >
+              <div className="min-h-[60px] flex items-center justify-center w-full max-w-md">
+                <AnimatePresence mode="wait">
+                  {activeTool ? (
+                    <motion.div
+                      key={activeTool.id}
+                      initial={{ opacity: 0, y: 6, scale: 0.97 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 4, scale: 0.97 }}
+                      transition={{ duration: 0.18 }}
+                      className="glass-panel rounded-2xl px-4 py-3 flex items-center gap-3.5 w-full shadow-lg border-[#e6192e]/30"
+                      role="status"
+                    >
+                      <span
+                        className="w-9 h-9 rounded-xl p-1.5 flex items-center justify-center shrink-0 border border-white/20"
+                        style={{ background: activeTool.bg }}
+                      >
+                        <img
+                          src={activeTool.iconSrc}
+                          alt={activeTool.name}
+                          className="w-full h-full object-contain"
+                          draggable={false}
+                        />
                       </span>
-                      <span className="text-[10px] font-heading font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#e6192e]/12 text-[#d91428] dark:text-[#ffd454]">
-                        {activeTool.category}
-                      </span>
-                    </div>
-                    <p className="text-xs text-zinc-600 dark:text-white/75 mt-0.5 leading-snug">
-                      {activeTool.note}
-                    </p>
-                  </div>
-                </motion.div>
-              ) : (
-                <motion.p
-                  key={unwrapped ? 'hint-open' : 'hint-closed'}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="text-xs sm:text-sm font-heading text-zinc-500 dark:text-white/55 text-center"
-                >
-                  {unwrapped
-                    ? 'Hover or click any tool badge to see how I use it in my design workflow.'
-                    : 'Click the gift box or tap below to unwrap my design & AI toolkit.'}
-                </motion.p>
-              )}
-            </AnimatePresence>
-          </div>
-
-          <motion.button
-            type="button"
-            onClick={toggleUnwrap}
-            whileHover={{ y: -2, scale: 1.02 }}
-            whileTap={{ scale: 0.97 }}
-            className="shimmer-btn h-[42px] px-6 text-white font-heading font-bold text-[11px] tracking-[1.6px] uppercase cursor-pointer"
-          >
-            {unwrapped ? (
-              <>
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Wrap Back</span>
-              </>
-            ) : (
-              <>
-                <PackageOpen className="w-4 h-4 text-[#ffd454]" />
-                <span>Tap to Unwrap</span>
-              </>
-            )}
-          </motion.button>
-        </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="font-heading font-bold text-sm text-zinc-950 dark:text-white">
+                            {activeTool.name}
+                          </span>
+                          <span className="text-[10px] font-heading font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#e6192e]/12 text-[#d91428] dark:text-[#ffd454]">
+                            {activeTool.category}
+                          </span>
+                        </div>
+                        <p className="text-xs text-zinc-600 dark:text-white/75 mt-0.5 leading-snug">
+                          {activeTool.note}
+                        </p>
+                      </div>
+                    </motion.div>
+                  ) : (
+                    <motion.p
+                      key="hint-open"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="text-xs sm:text-sm font-heading text-zinc-500 dark:text-white/55 text-center"
+                    >
+                      Hover or click any tool badge to see how I use it. Click the box to close.
+                    </motion.p>
+                  )}
+                </AnimatePresence>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* Mobile Interactive Gift Box + Clean Grid (< 768px) */}
-      <div className="md:hidden mt-8 flex flex-col items-center gap-6">
-        <button
+      <div className="md:hidden mt-2 flex flex-col items-center gap-5">
+        <motion.button
           type="button"
           onClick={toggleUnwrap}
-          className="shimmer-btn h-[44px] px-6 text-white font-heading font-bold text-[11px] tracking-[1.6px] uppercase cursor-pointer"
+          aria-expanded={unwrapped}
+          aria-label={unwrapped ? 'Wrap stack box back' : 'Click to unwrap my tech stack'}
+          whileTap={{ scale: 0.96 }}
+          className="w-[160px] h-[160px] cursor-pointer focus:outline-none"
         >
-          {unwrapped ? (
-            <>
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Wrap Back</span>
-            </>
-          ) : (
-            <>
-              <PackageOpen className="w-4 h-4 text-[#ffd454]" />
-              <span>Tap to Unwrap ({STACK_TOOLS.length} Tools)</span>
-            </>
-          )}
-        </button>
+          <svg viewBox="0 0 300 300" className="w-full h-full overflow-visible" aria-hidden="true">
+            <ellipse cx="152" cy="288" rx="126" ry="11" fill="#0a0203" opacity="0.28" />
+            <path d="M40 132 L100 108 L262 108 L202 132 Z" fill="#090203" />
+            <path d="M202 132 L262 108 L262 256 L202 282 Z" fill="#120406" />
+            <rect x="40" y="132" width="162" height="150" fill="#2c090d" />
+            <rect x="110" y="132" width="22" height="150" fill="#e3b65e" />
+            <path d="M226 122.4 L240 116.8 L240 264.8 L226 270.4 Z" fill="#b08236" />
+            <motion.g
+              animate={unwrapped ? { y: -48, x: -12, rotate: -12 } : { y: 0, x: 0, rotate: 0 }}
+              transition={{ type: 'spring', stiffness: 220, damping: 18 }}
+              style={{ originX: '40px', originY: '120px' }}
+            >
+              <path d="M30 104 L94 78 L272 78 L208 104 Z" fill="#531219" />
+              <path d="M104 104 L168 78 L190 78 L126 104 Z" fill="#ffe599" />
+              <path d="M46 97.5 L224 97.5 L238 91.8 L60 91.8 Z" fill="#f3cd7a" />
+              <path d="M208 104 L272 78 L272 110 L208 136 Z" fill="#23070b" />
+              <rect x="30" y="104" width="178" height="32" fill="#420c12" />
+              <rect x="106" y="104" width="30" height="32" fill="#e3b65e" />
+              <g transform="translate(150 90)">
+                <path d="M0 0 C -12 -30, -58 -40, -62 -16 C -64 -2, -30 4, 0 0 Z" fill="#e3b65e" />
+                <path d="M0 0 C 12 -30, 58 -40, 62 -16 C 64 -2, 30 4, 0 0 Z" fill="#e3b65e" />
+                <rect x="-9" y="-7" width="18" height="13" rx="5" fill="#ffe599" stroke="#b08236" strokeWidth="1.5" />
+              </g>
+            </motion.g>
+          </svg>
+        </motion.button>
 
         <AnimatePresence>
           {unwrapped && (

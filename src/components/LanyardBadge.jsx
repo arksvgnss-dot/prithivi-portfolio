@@ -9,22 +9,27 @@ export default function LanyardBadge() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       whileHover={{
-        scale: 1.03,
-        y: 4,
+        rotate: -2.5,
+        scale: 1.02,
         transition: { type: 'spring', stiffness: 320, damping: 20 }
       }}
-      whileTap={{ scale: 0.98 }}
-      style={{ transformOrigin: 'top center' }}
-      className="relative flex flex-col items-center select-none cursor-grab active:cursor-grabbing"
+      style={{ transformOrigin: '50% 0%' }}
+      className="relative w-full h-full select-none cursor-grab active:cursor-grabbing"
     >
       <div
-        className="animate-lanyard flex flex-col items-center"
-        style={{ transformOrigin: 'top center', willChange: 'transform' }}
+        className="animate-lanyard relative w-full h-full overflow-hidden"
+        style={{ transformOrigin: '50% 0%', willChange: 'transform' }}
       >
         <img
           src="/assets/prithivi/id_badge.png"
           alt={`${profile.name} ID Card`}
-          className="w-[260px] sm:w-[290px] h-auto object-contain drop-shadow-[0_24px_45px_rgba(0,0,0,0.65)] pointer-events-none select-none"
+          className="absolute max-w-none pointer-events-none select-none"
+          style={{
+            height: '126.12%',
+            left: '-22.02%',
+            top: '-1.64%',
+            width: '145.09%'
+          }}
           draggable={false}
           loading="eager"
         />

@@ -108,7 +108,7 @@ export default function Contact({ onToast }) {
   };
 
   return (
-    <PageShell className="space-y-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-28 pb-16">
+    <PageShell className="space-y-12 w-full px-6 sm:px-10 lg:px-[7.8125vw] pt-28 pb-16">
       {/* Header */}
       <div className="space-y-2.5">
         <div className="text-[11px] font-semibold uppercase tracking-widest text-[#b45309] dark:text-[#ffd454]">

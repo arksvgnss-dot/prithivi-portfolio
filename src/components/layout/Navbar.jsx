@@ -95,7 +95,7 @@ export default function Navbar() {
       <motion.div
         layout
         transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-        className={`pointer-events-auto relative flex items-center justify-between gap-3 sm:gap-4 md:gap-5 h-[42px] md:h-[clamp(42px,2.8vw,48px)] px-2.5 sm:px-3.5 rounded-full backdrop-blur-[18px] backdrop-saturate-[160%] bg-white/82 dark:bg-[#828282]/[0.14] hover:bg-white/92 dark:hover:bg-[#828282]/[0.20] border border-zinc-900/10 dark:border-white/[0.14] hover:border-zinc-900/15 dark:hover:border-white/[0.24] shadow-[0_10px_30px_rgba(18,9,10,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-[0_10px_32px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.14)] transition-colors duration-300 ${
+        className={`pointer-events-auto relative flex items-center justify-between gap-3 sm:gap-4 md:gap-5 h-[42px] md:h-[clamp(42px,2.8vw,48px)] px-2.5 sm:px-3.5 rounded-full backdrop-blur-[18px] backdrop-saturate-[160%] bg-white/82 dark:bg-[#828282]/[0.14] hover:bg-white/92 dark:hover:bg-[#828282]/[0.20] border-0 shadow-[0_10px_30px_rgba(18,9,10,0.12)] dark:shadow-[0_10px_32px_rgba(0,0,0,0.45)] transition-colors duration-300 ${
           collapsed ? 'w-[240px] sm:w-[270px]' : 'w-full md:w-auto'
         }`}
       >

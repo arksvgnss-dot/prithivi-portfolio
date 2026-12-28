@@ -78,32 +78,42 @@ export default function Home({ onToast, preloaderDone = true }) {
     onToast?.({ message: `${label} copied to clipboard!` });
   };
 
-  // 5 Workflow Cards ("FROM IDEAS TO INTERFACE" - from prithvi-portfolio)
+  // 5 Workflow Cards ("FROM IDEAS TO INTERFACE" - exact Figma sprites & copy)
   const processSteps = [
     {
-      icon: Compass,
       title: 'Understand',
-      desc: 'Discover business goals, user needs, and product vision to define the right design direction.'
+      desc: 'Discover business goals, user needs, and product vision to define the right design direction.',
+      iconSrc: '/assets/prithivi/services_sprite.png',
+      iconClass: 'figma-info-card-icon',
+      iconStyle: { height: '312.32%', left: '-20.47%', top: '-90.14%', width: '595.3%' }
     },
     {
-      icon: FileSearch,
       title: 'Research',
-      desc: 'Uncover user behaviours, pain points, and market insights to build meaningful experiences.'
+      desc: 'Uncover user behaviours, pain points, and market insights to build meaningful experiences.',
+      iconSrc: '/assets/prithivi/services_sprite.png',
+      iconClass: 'figma-info-card-icon',
+      iconStyle: { height: '337.26%', left: '-150.54%', top: '-105.32%', width: '635.84%' }
     },
     {
-      icon: LayoutGrid,
       title: 'Wireframe',
-      desc: 'Map user flows and structure intuitive layouts through low-fidelity wireframes.'
+      desc: 'Map user flows and structure intuitive layouts through low-fidelity wireframes.',
+      iconSrc: '/assets/prithivi/wireframe_sprite.png',
+      iconClass: 'figma-info-card-icon figma-info-card-icon-wide',
+      iconStyle: { height: '346.48%', left: '-238.89%', top: '-110.94%', width: '579.74%' }
     },
     {
-      icon: Wand2,
       title: 'UI Craft & Interaction',
-      desc: 'Transform ideas into engaging interfaces & interactive prototypes that bring experiences to life.'
+      desc: 'Transform ideas into engaging interfaces & interactive prototypes that bring experiences to life.',
+      iconSrc: '/assets/prithivi/services_sprite.png',
+      iconClass: 'figma-info-card-icon',
+      iconStyle: { height: '380.69%', left: '-404.44%', top: '-128.33%', width: '657.04%' }
     },
     {
-      icon: Rocket,
       title: 'Handoff & Support',
-      desc: 'Deliver developer-ready designs, clear specifications, and ongoing support for a seamless launch.'
+      desc: 'Deliver developer-ready designs, clear specifications, and ongoing support for a seamless launch.',
+      iconSrc: '/assets/prithivi/services_sprite.png',
+      iconClass: 'figma-info-card-icon',
+      iconStyle: { height: '360.57%', left: '-472.33%', top: '-117.07%', width: '591.33%' }
     }
   ];
 
@@ -136,52 +146,62 @@ export default function Home({ onToast, preloaderDone = true }) {
     }
   ].filter(Boolean);
 
-  // 5 AI Capabilities Cards ("PRITHIVI INTELLIGENCE X ARTIFICIAL INTELLIGENCE")
+  // 5 AI Capabilities Cards ("PRITHIVI INTELLIGENCE X ARTIFICIAL INTELLIGENCE" - exact Figma sprites)
   const aiPillars = [
     {
-      icon: FileSearch,
       title: 'UX Research',
       bullets: [
         'Analyse user feedback',
         'Identify user needs',
         'Explore competitor insights'
-      ]
+      ],
+      iconSrc: '/assets/prithivi/services_sprite.png',
+      iconClass: 'figma-info-card-icon figma-info-card-icon-ai',
+      iconStyle: { height: '454.48%', left: '-228.88%', top: '-161.32%', width: '878.81%' }
     },
     {
-      icon: Cpu,
       title: 'Insight Synthesis',
       bullets: [
         'Identify patterns & pain points',
         'Organise research findings',
         'Define problem statements'
-      ]
+      ],
+      iconSrc: '/assets/prithivi/ai_icons_sprite.png',
+      iconClass: 'figma-info-card-icon figma-info-card-icon-ai',
+      iconStyle: { height: '1058.3%', left: '-305.22%', top: '-436.38%', width: '1221.11%' }
     },
     {
-      icon: Layers,
       title: 'Ideation & Design',
       bullets: [
         'Explore design concepts',
         'Generate alternative solutions',
         'Refine user flows'
-      ]
+      ],
+      iconSrc: '/assets/prithivi/ai_icons_sprite.png',
+      iconClass: 'figma-info-card-icon figma-info-card-icon-ai',
+      iconStyle: { height: '747.45%', left: '-527.06%', top: '-284.47%', width: '1163.64%' }
     },
     {
-      icon: Wand2,
       title: 'UX Writing',
       bullets: [
         'Refine interface copy',
         'Improve microcopy clarity',
         'Structure design narratives'
-      ]
+      ],
+      iconSrc: '/assets/prithivi/ai_icons_sprite.png',
+      iconClass: 'figma-info-card-icon figma-info-card-icon-ai',
+      iconStyle: { height: '882.76%', left: '-807.86%', top: '-349.55%', width: '1248.78%' }
     },
     {
-      icon: Zap,
       title: 'Prototyping & Testing',
       bullets: [
         'Explore UI variations',
         'Validate interaction patterns',
         'Iterate based on feedback'
-      ]
+      ],
+      iconSrc: '/assets/prithivi/ai_icons_sprite.png',
+      iconClass: 'figma-info-card-icon figma-info-card-icon-ai',
+      iconStyle: { height: '835.56%', left: '-1127.54%', top: '-329.65%', width: '1342.86%' }
     }
   ];
 
@@ -263,13 +283,15 @@ export default function Home({ onToast, preloaderDone = true }) {
         ref={heroStageRef}
         className="dark hero-stage relative w-full min-h-[640px] lg:min-h-[600px] overflow-hidden bg-[#0a0404] text-white"
       >
-        {/* Dark Mode: Crimson Studio Canvas */}
-        <div
+        {/* Dark Mode: Exact Reference Crimson Studio Background */}
+        <img
+          src="/assets/prithivi/hero_bg.png"
+          alt=""
           aria-hidden="true"
-          className="hidden dark:block absolute inset-0 pointer-events-none"
+          className="hidden dark:block absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
           style={{
-            background:
-              'radial-gradient(ellipse 68% 65% at 50% 48%, #6d0407 0%, #360204 50%, #0a0404 100%)'
+            maskImage: 'linear-gradient(to bottom, black 72%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, black 72%, transparent 100%)'
           }}
         />
         {/* Light Mode: Crisp Studio Ivory Base */}
@@ -285,23 +307,16 @@ export default function Home({ onToast, preloaderDone = true }) {
         {/* Shared Desktop Full Suit Portrait (Both Dark & Light Mode) */}
         <div
           aria-hidden="true"
-          className="hero-portrait-desktop hidden lg:flex absolute inset-x-0 justify-center items-end pointer-events-none select-none"
+          className="hero-portrait-desktop hidden lg:block absolute pointer-events-none select-none"
         >
           <img
-            src="/assets/prithivi/hero_portrait.png?v=2"
+            src="/assets/prithivi/hero_portrait.png?v=3"
             alt={profile.name}
-            className="h-[88%] max-h-[820px] w-auto max-w-none object-contain object-bottom drop-shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+            className="w-full h-full object-contain object-bottom block"
           />
         </div>
 
-        {/* Side & Bottom Edge Fades for Crisp Text Contrast */}
-        <div
-          aria-hidden="true"
-          className="hidden dark:block absolute inset-x-0 bottom-0 h-24 pointer-events-none"
-          style={{
-            background: 'linear-gradient(180deg, rgba(10,4,4,0) 0%, #0a0404 100%)'
-          }}
-        />
+        {/* Light Mode Edge Fades for Crisp Text Contrast */}
         <div
           aria-hidden="true"
           className="dark:hidden hidden lg:block absolute inset-y-0 left-0 w-[40%] pointer-events-none"
@@ -412,7 +427,7 @@ export default function Home({ onToast, preloaderDone = true }) {
             >
               <div className="relative w-full max-w-[340px] h-[230px] rounded-2xl overflow-hidden border border-zinc-900/10 dark:border-white/15 shadow-lg bg-[radial-gradient(ellipse_70%_70%_at_50%_40%,#6d0407_0%,#0a0404_100%)] flex items-end justify-center">
                 <img
-                  src="/assets/prithivi/hero_portrait.png?v=2"
+                  src="/assets/prithivi/hero_portrait.png?v=3"
                   alt={profile.name}
                   className="w-full h-full object-contain object-bottom pt-2"
                 />
@@ -447,21 +462,25 @@ export default function Home({ onToast, preloaderDone = true }) {
                 <span>DOWNLOAD CV</span>
                 <FileDown className="w-3.5 h-3.5" strokeWidth={2} />
               </motion.a>
+
+              <div className="hero-location-pill h-[38px] px-3.5 inline-flex items-center gap-2 rounded-[8px] bg-white/85 dark:bg-[rgba(18,10,10,0.78)] border border-zinc-900/10 dark:border-white/[0.08] backdrop-blur-[10px] text-zinc-900 dark:text-white font-heading font-bold text-[10.5px] tracking-[1px] uppercase whitespace-nowrap shrink-0">
+                <img
+                  src="/assets/figma/contact_location.svg"
+                  alt=""
+                  className="hero-location-icon w-3.5 h-3.5 invert dark:invert-0 opacity-85"
+                />
+                <span>Chennai, INDIA</span>
+              </div>
             </motion.div>
           </div>
 
           {/* 2) TOP-RIGHT: Rotating Circle Badge + Hanging Lanyard ID Card */}
           <div className="hero-badge-zone hidden lg:flex items-center justify-center z-20 pointer-events-none">
-            <RotatingCircleBadge className="w-full h-full" />
+            <RotatingCircleBadge className="hero-badge-inner" />
           </div>
 
-          <div className="hero-lanyard-zone hidden lg:block z-20 pointer-events-none">
-            <div
-              className="origin-top-right pointer-events-auto"
-              style={{ transform: `scale(${(heroScale * 1.12).toFixed(4)})` }}
-            >
-              <LanyardBadge />
-            </div>
+          <div className="hero-lanyard-zone hidden lg:block z-20 pointer-events-auto">
+            <LanyardBadge />
           </div>
 
           {/* 3) MID-RIGHT QUOTE BOX (Static) */}
@@ -469,63 +488,69 @@ export default function Home({ onToast, preloaderDone = true }) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.24, ease: EASE_OUT }}
-            className={`hero-quote-zone mt-6 lg:mt-0 rounded-[13px] p-3.5 flex items-start gap-2 backdrop-blur-[18px] backdrop-saturate-[180%] border transition-colors duration-300 ${
+            className={`hero-quote-zone mt-6 lg:mt-0 rounded-[12px] flex items-start gap-2.5 backdrop-blur-[12px] border transition-colors duration-300 ${
               isDark
-                ? 'bg-black/68 border-white/[0.15] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.14)]'
-                : 'bg-white/92 border-white/85 shadow-[0_16px_38px_-10px_rgba(10,4,4,0.45),inset_0_1px_0_rgba(255,255,255,0.95)]'
+                ? 'bg-[rgba(18,10,10,0.78)] border-white/[0.08] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.55)]'
+                : 'bg-white/92 border-white/85 shadow-[0_16px_38px_-10px_rgba(10,4,4,0.45)]'
             }`}
           >
-            <span className="text-[#e6192e] text-sm leading-none mt-0.5 shrink-0">✦</span>
+            <span className="hero-quote-star text-[#e6192e] leading-none shrink-0">✦</span>
             <p
-              className={`hero-quote-txt font-heading text-[11px] leading-[17px] ${
-                isDark ? 'text-white/85' : 'text-zinc-900 font-medium'
+              className={`hero-quote-txt font-heading ${
+                isDark ? 'text-white/75' : 'text-zinc-900 font-medium'
               }`}
             >
               I design distinctive visual identities that turn brands and startups into memorable experiences.
             </p>
           </motion.div>
 
-          {/* 4) RIGHT STATS (3+ YRS, 10+, B.TECH) */}
+          {/* 4) RIGHT STATS (4+ YRS, 10+ 🔥, APTECH) */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.3, ease: EASE_OUT }}
-            className="hero-stats-zone relative z-30 mt-6 lg:mt-0 w-full sm:w-[215px] space-y-2.5 lg:space-y-0"
+            className="hero-stats-zone relative z-30 mt-6 lg:mt-0 w-full sm:w-[253px] space-y-2.5 lg:space-y-0"
           >
-            <div className="hero-stat-row pb-2 border-b border-zinc-900/15 dark:border-white/15 flex items-center gap-3">
-              <div className="hero-stat-num font-display text-[26px] leading-none text-[#b45309] dark:text-[#ffd454] w-[72px] shrink-0">
-                4+ YRS
+            <div className="hero-stat-row pb-2 border-b border-zinc-900/15 dark:border-white/10 flex items-center">
+              <div className="hero-stat-num font-display leading-none text-[#e6192e] shrink-0">
+                4+YRS
               </div>
-              <div className="hero-stat-copy font-heading font-bold text-[11px] leading-[15.5px]">
+              <div className="hero-stat-copy font-heading font-bold">
                 <div className="text-zinc-900 dark:text-white">NexTurn, India</div>
                 <a
                   href="https://www.nexturn.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[#0284c7] dark:text-[#2ab8ff] hover:underline lowercase group cursor-pointer"
+                  className="text-[#0284c7] dark:text-[#2ab8ff] hover:underline lowercase block cursor-pointer"
                   title="NexTurn"
                 >
-                  <span>www.nexturn.com</span>
-                  <ArrowRight className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={2.2} />
+                  www.nexturn.com
                 </a>
               </div>
             </div>
 
-            <div className="hero-stat-row pb-2 border-b border-zinc-900/15 dark:border-white/15 flex items-center gap-3">
-              <div className="hero-stat-num font-display text-[26px] leading-none text-[#b45309] dark:text-[#ffd454] w-[72px] shrink-0">
-                10+
+            <div className="hero-stat-row pb-2 border-b border-zinc-900/15 dark:border-white/10 flex items-center">
+              <div className="hero-stat-num font-display leading-none text-[#e6192e] shrink-0 inline-flex items-center gap-1">
+                <span>10+</span>
+                <img
+                  src="/assets/prithivi/fire_icon.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="hero-stat-fire w-6 h-8 object-contain -mt-1.5"
+                  draggable={false}
+                />
               </div>
-              <div className="hero-stat-copy font-heading font-medium text-[11px] leading-[15.5px] text-zinc-700 dark:text-white/90">
+              <div className="hero-stat-copy font-heading font-medium text-zinc-700 dark:text-white">
                 Projects shipped to real world.
               </div>
             </div>
 
-            <div className="hero-stat-row pb-1.5 border-b border-zinc-900/15 dark:border-white/15 flex items-center gap-3">
-              <div className="hero-stat-num-sm font-display text-[24px] leading-none text-[#b45309] dark:text-[#ffd454] w-[72px] shrink-0">
+            <div className="hero-stat-row pb-2 border-b border-zinc-900/15 dark:border-white/10 flex items-center">
+              <div className="hero-stat-num hero-stat-num-sm font-display leading-none text-[#e6192e] shrink-0">
                 APTECH
               </div>
-              <div className="hero-stat-copy font-heading text-[11px] leading-[15.5px] text-zinc-700 dark:text-white/90">
-                <div className="font-semibold">Certified UI/UX Designer</div>
+              <div className="hero-stat-copy font-heading font-semibold text-zinc-700 dark:text-white">
+                Certified UI/UX Designer
               </div>
             </div>
           </motion.div>
@@ -533,11 +558,11 @@ export default function Home({ onToast, preloaderDone = true }) {
       </section>
 
       {/* ================================================================== */}
-      {/* 2. FROM IDEAS TO PRODUCTION                                        */}
+      {/* 2. FROM IDEAS TO INTERFACE                                         */}
       {/* ================================================================== */}
-      <section className="max-w-[1620px] mx-auto px-6 sm:px-10 lg:px-[7.8125vw] pt-16 sm:pt-20 lg:pt-24 pb-14 sm:pb-16 lg:pb-20">
+      <section className="w-full px-6 sm:px-10 lg:px-[7.8125vw] pt-20 sm:pt-[96px] lg:pt-[120px] pb-10 sm:pb-12 lg:pb-[60px]">
         <Reveal>
-          <h2 className="text-center font-display text-[44px] sm:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white mb-12 lg:mb-14">
+          <h2 className="text-center font-display text-[44px] sm:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white mb-20 sm:mb-[96px] lg:mb-[120px]">
             FROM IDEAS <span className="text-[#d91428] dark:text-[#e60000]">TO INTERFACE</span>
           </h2>
         </Reveal>
@@ -547,31 +572,34 @@ export default function Home({ onToast, preloaderDone = true }) {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-7 items-stretch"
+          className="figma-cards-grid"
         >
-          {processSteps.map((step) => {
-            const Icon = step.icon;
-            return (
-              <motion.div
-                key={step.title}
-                variants={staggerItem}
-                whileHover={{ y: -6, transition: { type: 'spring', stiffness: 320, damping: 22 } }}
-                className="glass-panel rounded-[16px] p-6 xl:p-7 h-full min-h-[250px] lg:min-h-[268px] flex flex-col justify-start items-start"
-              >
-                <div className="flex items-center justify-center text-zinc-800 dark:text-white shrink-0">
-                  <Icon className="w-7 h-7" strokeWidth={1.6} />
-                </div>
+          {processSteps.map((step) => (
+            <motion.div
+              key={step.title}
+              variants={staggerItem}
+              whileHover={{ y: -8, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } }}
+              className="figma-info-card bg-white/85 dark:bg-[rgba(18,10,10,0.78)] hover:bg-white dark:hover:bg-[rgba(26,11,12,0.92)] backdrop-blur-[16px] border border-zinc-900/10 dark:border-white/[0.08] hover:border-[rgba(230,25,46,0.6)] hover:shadow-[0_20px_44px_rgba(230,25,46,0.16)] transition-all duration-500"
+            >
+              <div className={step.iconClass}>
+                <img
+                  src={step.iconSrc}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute max-w-none invert dark:invert-0 pointer-events-none select-none"
+                  style={step.iconStyle}
+                />
+              </div>
 
-                <h3 className="mt-5 min-h-[2.6rem] font-heading font-bold text-[13.5px] xl:text-[15px] tracking-[1.2px] xl:tracking-[1.6px] uppercase text-[#12090a] dark:text-white leading-snug">
-                  {step.title}
-                </h3>
+              <h3 className="figma-info-card-title text-[#12090a] dark:text-white">
+                {step.title}
+              </h3>
 
-                <p className="mt-3 font-heading font-normal text-[13.5px] xl:text-[14.5px] leading-[21px] xl:leading-[23px] text-zinc-600 dark:text-white/65">
-                  {step.desc}
-                </p>
-              </motion.div>
-            );
-          })}
+              <p className="figma-info-card-desc text-zinc-600 dark:text-white/65">
+                {step.desc}
+              </p>
+            </motion.div>
+          ))}
         </motion.div>
       </section>
 
@@ -590,13 +618,13 @@ export default function Home({ onToast, preloaderDone = true }) {
       {/* ================================================================== */}
       {/* 4. PRITHIVI INTELLIGENCE X ARTIFICIAL INTELLIGENCE                 */}
       {/* ================================================================== */}
-      <section id="ai-works" className="max-w-[1620px] mx-auto px-6 sm:px-10 lg:px-[7.8125vw] py-14 sm:py-16 lg:py-20">
+      <section id="ai-works" className="w-full px-6 sm:px-10 lg:px-[7.8125vw] py-10 sm:py-12 lg:py-[60px]">
         <Reveal>
-          <h2 className="w-full text-center font-display text-[36px] sm:text-[52px] xl:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white">
+          <h2 className="w-full text-center font-display text-[36px] sm:text-[52px] xl:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white mb-8 lg:mb-[36px]">
             PRITHIVI INTELLIGENCE X <span className="text-[#d91428] dark:text-[#ff1e1e]">ARTIFICIAL INTELLIGENCE</span>
           </h2>
 
-          <p className="mt-6 w-full max-w-none text-center font-heading text-sm sm:text-[16.5px] lg:text-[17.5px] leading-[28px] lg:leading-[33px] text-zinc-600 dark:text-[#aba9a9]">
+          <p className="w-full max-w-none text-center font-heading text-sm sm:text-[16.5px] lg:text-[17.5px] leading-[28px] lg:leading-[33px] text-zinc-600 dark:text-[#aba9a9]">
             AI integration accelerates UX research, synthesises insights, identifies user behaviour patterns, and explores design possibilities. From defining problem statements and refining information architecture to developing concepts and interaction patterns, AI streamlines my workflow and supports informed decision-making. This allows me to focus on human-centered design, usability, accessibility, and iterative problem-solving, ensuring every design decision aligns with user needs, research insights, and business objectives.
           </p>
         </Reveal>
@@ -606,33 +634,36 @@ export default function Home({ onToast, preloaderDone = true }) {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
-          className="mt-12 lg:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-7 items-stretch"
+          className="figma-cards-grid mt-14 sm:mt-16 lg:mt-[72px]"
         >
-          {aiPillars.map((pillar) => {
-            const Icon = pillar.icon;
-            return (
-              <motion.div
-                key={pillar.title}
-                variants={staggerItem}
-                whileHover={{ y: -6, transition: { type: 'spring', stiffness: 320, damping: 22 } }}
-                className="glass-panel rounded-[16px] p-6 xl:p-7 h-full min-h-[250px] lg:min-h-[268px] flex flex-col justify-start items-start"
-              >
-                <div className="flex items-center justify-center text-zinc-800 dark:text-white shrink-0">
-                  <Icon className="w-7 h-7" strokeWidth={1.6} />
-                </div>
+          {aiPillars.map((pillar) => (
+            <motion.div
+              key={pillar.title}
+              variants={staggerItem}
+              whileHover={{ y: -8, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } }}
+              className="figma-info-card bg-white/85 dark:bg-[rgba(18,10,10,0.78)] hover:bg-white dark:hover:bg-[rgba(26,11,12,0.92)] backdrop-blur-[16px] border border-zinc-900/10 dark:border-white/[0.08] hover:border-[rgba(255,30,30,0.6)] hover:shadow-[0_20px_44px_rgba(230,25,46,0.16)] transition-all duration-500"
+            >
+              <div className={pillar.iconClass}>
+                <img
+                  src={pillar.iconSrc}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute max-w-none invert dark:invert-0 pointer-events-none select-none"
+                  style={pillar.iconStyle}
+                />
+              </div>
 
-                <h3 className="mt-5 font-heading font-bold text-[13.5px] xl:text-[15px] tracking-[1.2px] xl:tracking-[1.6px] uppercase text-[#12090a] dark:text-white leading-snug">
-                  {pillar.title}
-                </h3>
+              <h3 className="figma-info-card-title text-[#12090a] dark:text-white">
+                {pillar.title}
+              </h3>
 
-                <ul className="mt-3 list-disc pl-4 space-y-1.5 font-heading text-[13.5px] xl:text-[14.5px] leading-[22px] xl:leading-[24px] text-zinc-600 dark:text-white/65">
-                  {pillar.bullets.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
-              </motion.div>
-            );
-          })}
+              <ul className="figma-info-card-list text-zinc-600 dark:text-white/65">
+                {pillar.bullets.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
         </motion.div>
       </section>
 
@@ -645,9 +676,9 @@ export default function Home({ onToast, preloaderDone = true }) {
       {/* 6. KEY ACHIEVEMENTS (Hidden on Home; showcased on /achievements)   */}
       {/* ================================================================== */}
       {SHOW_HOME_ACHIEVEMENTS && (
-      <section id="achievements" className="max-w-[1620px] mx-auto px-6 sm:px-10 lg:px-[7.8125vw] py-14 sm:py-16 lg:py-[clamp(3.25rem,4.5vw,5.25rem)]">
+      <section id="achievements" className="w-full px-6 sm:px-10 lg:px-[7.8125vw] py-6 sm:py-7 lg:py-[26px]">
         <Reveal>
-          <h2 className="text-center font-display text-[44px] sm:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white mb-12">
+          <h2 className="text-center font-display text-[44px] sm:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white mb-12 sm:mb-14 lg:mb-[52px]">
             KEY <span className="text-[#d91428] dark:text-[#ff1e1e]">ACHIEVEMENTS</span>
           </h2>
         </Reveal>
@@ -722,9 +753,9 @@ export default function Home({ onToast, preloaderDone = true }) {
       {/* ================================================================== */}
       {/* 6. LIFE BEYOND WORK                                                */}
       {/* ================================================================== */}
-      <section id="beyond-work" className="max-w-[1620px] mx-auto px-6 sm:px-10 lg:px-[7.8125vw] py-14 sm:py-16 lg:py-[clamp(3.25rem,4.5vw,5.25rem)]">
+      <section id="beyond-work" className="w-full px-6 sm:px-10 lg:px-[7.8125vw] py-10 sm:py-12 lg:py-[60px]">
         <Reveal>
-          <h2 className="text-center font-display text-[44px] sm:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white mb-12">
+          <h2 className="text-center font-display text-[44px] sm:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white mb-20 sm:mb-[96px] lg:mb-[120px]">
             LIFE <span className="text-[#d91428] dark:text-[#ff1e1e]">BEYOND WORK</span>
           </h2>
         </Reveal>
@@ -735,7 +766,7 @@ export default function Home({ onToast, preloaderDone = true }) {
       {/* ================================================================== */}
       {/* 7. CONTACT CTA CARD                                                */}
       {/* ================================================================== */}
-      <section id="contact" className="max-w-[1620px] mx-auto px-6 sm:px-10 lg:px-[7.8125vw] pt-10 pb-6">
+      <section id="contact" className="w-full px-6 sm:px-10 lg:px-[7.8125vw] pt-10 sm:pt-12 lg:pt-[60px] pb-20 sm:pb-[96px] lg:pb-[120px]">
         <Reveal>
           <div className="glass-panel rounded-[21px] px-6 sm:px-12 lg:px-14 py-12 lg:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -844,7 +875,7 @@ export default function Home({ onToast, preloaderDone = true }) {
                 <img
                   src="/assets/prithivi/avatar.png"
                   alt={profile.name}
-                  className="absolute right-0 bottom-0 h-[96%] w-auto max-w-[68%] object-contain object-bottom"
+                  className="absolute right-0 -bottom-[2px] h-[calc(96%+2px)] w-auto max-w-[68%] object-contain object-bottom block"
                   loading="lazy"
                 />
                 <div

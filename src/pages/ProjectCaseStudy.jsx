@@ -72,7 +72,7 @@ export default function ProjectCaseStudy() {
     >
       {/* Fixed Minimal Case-Study Top Bar: Left = Back button, Right = Project Name */}
       <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-[#0a0404]/85 border-b border-zinc-900/10 dark:border-white/[0.08] transition-colors">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 h-16 flex items-center justify-between gap-4">
+        <div className="w-full px-6 sm:px-10 lg:px-[7.8125vw] h-16 flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={handleBack}
@@ -111,7 +111,7 @@ export default function ProjectCaseStudy() {
           }}
         />
 
-        <div className="relative z-10 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+        <div className="relative z-10 w-full px-6 sm:px-10 lg:px-[7.8125vw]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Hero Left */}
             <div className="lg:col-span-7 space-y-6">
@@ -200,7 +200,7 @@ export default function ProjectCaseStudy() {
       </section>
 
       {/* Main Case-Study Body Card */}
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 space-y-10">
+      <div className="w-full px-6 sm:px-10 lg:px-[7.8125vw] space-y-10">
         <Reveal>
           <section className="glass-panel rounded-[24px] p-6 sm:p-10 lg:p-14 space-y-12">
             {/* 1. Overview */}
